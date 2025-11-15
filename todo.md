@@ -67,3 +67,22 @@
 - [x] Redesign app with cohesive, professional color palette
 - [x] Apply proper color harmony (not clashing colors)
 - [x] Ensure premium aesthetic that looks worth paying for
+
+## Agentic AI Integration & Functional Features
+
+- [x] Upgrade project from static to server template (web-db-user)
+- [x] Expand vibe options from 6 to 12 with proper color harmony
+- [x] Restructure vibe grid to 3 columns × 4 rows with smaller cards
+- [x] Add 6 new vibe options following color theory principles
+- [x] Make slider dynamically update when user switches vibes
+- [x] Implement real-time theme preview in comparison slider
+- [ ] Integrate Claude API for AI-powered design generation
+- [ ] Integrate ChatGPT API for AI-powered design generation
+- [ ] Integrate Gemini API for AI-powered design generation
+- [ ] Add AI model switcher (Claude/ChatGPT/Gemini)
+- [ ] Build AI screenshot analysis feature
+- [ ] Build AI theme suggestion engine
+- [ ] Build AI design variation generator
+- [ ] Build AI design critique feature
+- [ ] Generate actual CSS/Tailwind code files from AI
+- [ ] Request API keys from user for AI services

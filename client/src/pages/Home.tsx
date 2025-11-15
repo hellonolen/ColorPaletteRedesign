@@ -35,9 +35,9 @@ const Home: React.FC = () => {
       description: "Trustworthy, stable, data-focused with deep blues and structured layouts"
     },
     "Creator Studio": {
-      colors: { primary: "#8B5CF6", accent: "#F59E0B", text: "#1F2937" },
-      formula: "Complementary purple/amber",
-      description: "Bold, creative, expressive with vibrant purple and warm amber accents"
+      colors: { primary: "#8B5CF6", accent: "#EC4899", text: "#1F2937" },
+      formula: "Analogous purple/pink",
+      description: "Bold, creative, expressive with vibrant purple tones"
     },
     "Calm Dashboard": {
       colors: { primary: "#0EA5E9", accent: "#F1F5F9", text: "#0F172A" },
@@ -45,9 +45,39 @@ const Home: React.FC = () => {
       description: "Serene, organized, clarity-focused with soft blues and minimal visual noise"
     },
     "Minimal Black": {
-      colors: { primary: "#000000", accent: "#0070F3", text: "#000000" },
+      colors: { primary: "#2D3748", accent: "#E2E8F0", text: "#1A202C" },
       formula: "Achromatic + single accent",
-      description: "Ultra-clean, modern, timeless with maximum contrast and single blue accent"
+      description: "Ultra-clean, modern, timeless with maximum contrast"
+    },
+    "Bold Tech": {
+      colors: { primary: "#0066FF", accent: "#FF6B35", text: "#1A1A1A" },
+      formula: "Complementary blue/orange",
+      description: "High-energy, modern, attention-grabbing with bold complementary contrast"
+    },
+    "Elegant Minimal": {
+      colors: { primary: "#2D3748", accent: "#E2E8F0", text: "#1A202C" },
+      formula: "Monochromatic gray + accent",
+      description: "Sophisticated, understated, timeless with refined neutral palette"
+    },
+    "Nature Organic": {
+      colors: { primary: "#2F855A", accent: "#68D391", text: "#1C4532" },
+      formula: "Analogous greens",
+      description: "Fresh, natural, calming with harmonious green tones"
+    },
+    "Vibrant Creative": {
+      colors: { primary: "#6366F1", accent: "#10B981", text: "#1F2937" },
+      formula: "Complementary indigo/emerald",
+      description: "Energetic, playful, dynamic with balanced complementary harmony"
+    },
+    "Corporate Trust": {
+      colors: { primary: "#1E3A8A", accent: "#DBEAFE", text: "#0F172A" },
+      formula: "Monochromatic blue + cool neutrals",
+      description: "Authoritative, reliable, professional with traditional corporate blues"
+    },
+    "Soft Pastel": {
+      colors: { primary: "#A78BFA", accent: "#C4B5FD", text: "#4C1D95" },
+      formula: "Analogous pastels",
+      description: "Gentle, approachable, friendly with soft harmonious pastels"
     }
   };
 
@@ -211,19 +241,19 @@ Apply this theme using Tailwind CSS classes or CSS variables. Follow the design 
                   <label className="text-sm font-semibold text-foreground">2. Choose the vibe</label>
                   <span className="text-xs text-muted-foreground uppercase tracking-wide">Pick one</span>
                 </div>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-3 gap-2">
                   {Object.keys(vibeDetails).map((vibe) => (
                     <button
                       key={vibe}
                       onClick={() => setSelectedVibe(vibe)}
-                      className={`rounded-lg border px-3 py-2.5 text-left transition-all hover:scale-[1.01] ${
+                      className={`rounded-lg border px-2 py-2 text-left transition-all hover:scale-[1.01] ${
                         selectedVibe === vibe
                           ? "border-primary bg-primary/5 shadow-sm"
                           : "border-border bg-background hover:border-primary/50"
                       }`}
                     >
-                      <div className="font-semibold text-foreground text-sm mb-0.5">{vibe}</div>
-                      <div className="text-xs text-muted-foreground">Colors, spacing, fonts</div>
+                      <div className="font-semibold text-foreground text-xs mb-0.5 leading-tight">{vibe}</div>
+                      <div className="text-[10px] text-muted-foreground leading-tight">Design system</div>
                     </button>
                   ))}
                 </div>
@@ -378,19 +408,22 @@ Apply this theme using Tailwind CSS classes or CSS variables. Follow the design 
                       </div>
                     </div>
 
-                    {/* After - Modern SaaS (Professional Tech) */}
+                    {/* After - Dynamic Theme Preview */}
                     <div 
-                      className="absolute inset-0"
+                      className="absolute inset-0 transition-all duration-300"
                       style={{ 
                         clipPath: `inset(0 ${100 - sliderPosition}% 0 0)`,
-                        background: 'linear-gradient(135deg, #F8F9FA 0%, #F0F2F5 100%)'
+                        background: `linear-gradient(135deg, ${vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.accent} 0%, ${vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.accent}dd 100%)`
                       }}
                     >
                       <div className="flex h-full">
-                        <div className="w-48 border-r border-[#E1E4E8] bg-white/80 backdrop-blur-sm p-4 flex flex-col shadow-sm">
+                        <div className="w-48 border-r border-gray-200 bg-white/80 backdrop-blur-sm p-4 flex flex-col shadow-sm">
                           <div className="mb-5">
-                            <div className="w-8 h-8 rounded-lg bg-[#5B6FD8] shadow-sm mb-4" />
-                            <div className="text-[10px] uppercase tracking-[0.12em] text-[#6B7280] font-semibold mb-3">Navigation</div>
+                            <div 
+                              className="w-8 h-8 rounded-lg shadow-sm mb-4 transition-colors duration-300" 
+                              style={{ backgroundColor: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.primary }}
+                            />
+                            <div className="text-[10px] uppercase tracking-[0.12em] text-gray-500 font-semibold mb-3">Navigation</div>
                           </div>
                           <div className="space-y-1.5">
                             {[
@@ -401,11 +434,13 @@ Apply this theme using Tailwind CSS classes or CSS variables. Follow the design 
                             ].map((item, i) => (
                               <div
                                 key={item.name}
-                                className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-all ${
-                                  i === 0
-                                    ? "bg-[#5B6FD8] text-white shadow-sm"
-                                    : "text-[#6B7280] hover:bg-white/80"
-                                }`}
+                                className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-all duration-300"
+                                style={i === 0 ? {
+                                  backgroundColor: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.primary,
+                                  color: 'white'
+                                } : {
+                                  color: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.text + '99'
+                                }}
                               >
                                 <span className="text-sm">{item.icon}</span>
                                 <span className="font-medium">{item.name}</span>
@@ -417,44 +452,75 @@ Apply this theme using Tailwind CSS classes or CSS variables. Follow the design 
                         <div className="flex-1 p-6 space-y-5 overflow-auto">
                           <div className="flex items-center justify-between">
                             <div>
-                              <div className="text-xs font-bold text-[#6B7280] uppercase tracking-[0.12em] mb-1">Analytics Dashboard</div>
-                              <div className="text-2xl font-bold text-[#1F2937] tracking-tight">Performance Overview</div>
-                              <div className="text-sm text-[#6B7280] mt-1">Updated moments ago</div>
+                              <div className="text-xs font-bold text-gray-500 uppercase tracking-[0.12em] mb-1">Analytics Dashboard</div>
+                              <div 
+                                className="text-2xl font-bold tracking-tight transition-colors duration-300"
+                                style={{ color: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.text }}
+                              >
+                                Performance Overview
+                              </div>
+                              <div className="text-sm text-gray-500 mt-1">Updated moments ago</div>
                             </div>
-                            <button className="px-4 py-2 bg-[#5B6FD8] text-white text-sm font-semibold rounded-lg shadow-sm hover:shadow-md transition-all">Export Data</button>
+                            <button 
+                              className="px-4 py-2 text-white text-sm font-semibold rounded-lg shadow-sm hover:shadow-md transition-all duration-300"
+                              style={{ backgroundColor: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.primary }}
+                            >
+                              Export Data
+                            </button>
                           </div>
 
                           <div className="grid grid-cols-3 gap-4">
                             {[
-                              { label: 'Total Users', value: '12,543', subtitle: '+12% vs last month', color: '#5B6FD8', icon: '◆' },
-                              { label: 'Revenue', value: '$45,231', subtitle: '+8% growth', color: '#5B6FD8', icon: '◇' },
-                              { label: 'Conversion', value: '3.24%', subtitle: 'Above target', color: '#5B6FD8', icon: '○' }
+                              { label: 'Total Users', value: '12,543', subtitle: '+12% vs last month', icon: '◆' },
+                              { label: 'Revenue', value: '$45,231', subtitle: '+8% growth', icon: '◇' },
+                              { label: 'Conversion', value: '3.24%', subtitle: 'Above target', icon: '○' }
                             ].map((stat, i) => (
-                              <div key={i} className="bg-white/80 backdrop-blur-sm border border-[#E1E4E8] rounded-xl p-4 shadow-sm hover:shadow-md transition-all">
+                              <div key={i} className="bg-white/80 backdrop-blur-sm border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-md transition-all">
                                 <div className="flex items-start justify-between mb-3">
-                                  <div className="text-xs uppercase tracking-[0.1em] text-[#6B7280] font-semibold">{stat.label}</div>
-                                  <span className="text-lg" style={{ color: stat.color }}>{stat.icon}</span>
+                                  <div className="text-xs uppercase tracking-[0.1em] text-gray-500 font-semibold">{stat.label}</div>
+                                  <span 
+                                    className="text-lg transition-colors duration-300" 
+                                    style={{ color: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.primary }}
+                                  >
+                                    {stat.icon}
+                                  </span>
                                 </div>
-                                <div className="text-3xl font-bold mb-1 text-[#1F2937]">{stat.value}</div>
-                                <div className="text-xs text-[#6B7280] font-medium">{stat.subtitle}</div>
+                                <div 
+                                  className="text-3xl font-bold mb-1 transition-colors duration-300"
+                                  style={{ color: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.text }}
+                                >
+                                  {stat.value}
+                                </div>
+                                <div className="text-xs text-gray-500 font-medium">{stat.subtitle}</div>
                               </div>
                             ))}
                           </div>
 
-                          <div className="bg-white/80 backdrop-blur-sm border border-[#E1E4E8] rounded-xl p-5 shadow-sm">
+                          <div className="bg-white/80 backdrop-blur-sm border border-gray-200 rounded-xl p-5 shadow-sm">
                             <div className="flex items-center justify-between mb-4">
                               <div>
-                                <div className="text-sm font-bold text-[#1F2937]">Weekly Activity</div>
-                                <div className="text-xs text-[#6B7280]">Last 7 days performance</div>
+                                <div 
+                                  className="text-sm font-bold transition-colors duration-300"
+                                  style={{ color: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.text }}
+                                >
+                                  Weekly Activity
+                                </div>
+                                <div className="text-xs text-gray-500">Last 7 days performance</div>
                               </div>
                               <div className="flex gap-3 text-xs">
                                 <div className="flex items-center gap-1.5">
-                                  <div className="w-2.5 h-2.5 rounded-full bg-[#5B6FD8]" />
-                                  <span className="text-[#6B7280]">Revenue</span>
+                                  <div 
+                                    className="w-2.5 h-2.5 rounded-full transition-colors duration-300" 
+                                    style={{ backgroundColor: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.primary }}
+                                  />
+                                  <span className="text-gray-500">Revenue</span>
                                 </div>
                                 <div className="flex items-center gap-1.5">
-                                  <div className="w-2.5 h-2.5 rounded-full bg-[#93A3E8]" />
-                                  <span className="text-[#6B7280]">Users</span>
+                                  <div 
+                                    className="w-2.5 h-2.5 rounded-full transition-colors duration-300" 
+                                    style={{ backgroundColor: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.accent }}
+                                  />
+                                  <span className="text-gray-500">Users</span>
                                 </div>
                               </div>
                             </div>
@@ -469,8 +535,20 @@ Apply this theme using Tailwind CSS classes or CSS variables. Follow the design 
                                 { h1: 75, h2: 65 }
                               ].map((bar, i) => (
                                 <div key={i} className="flex-1 flex flex-col gap-1 items-center">
-                                  <div className="w-full bg-[#5B6FD8] rounded-t-lg shadow-sm" style={{ height: `${bar.h1}%` }} />
-                                  <div className="w-full bg-[#93A3E8] rounded-t-lg shadow-sm" style={{ height: `${bar.h2}%` }} />
+                                  <div 
+                                    className="w-full rounded-t-lg shadow-sm transition-colors duration-300" 
+                                    style={{ 
+                                      height: `${bar.h1}%`,
+                                      backgroundColor: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.primary
+                                    }} 
+                                  />
+                                  <div 
+                                    className="w-full rounded-t-lg shadow-sm transition-colors duration-300" 
+                                    style={{ 
+                                      height: `${bar.h2}%`,
+                                      backgroundColor: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.accent
+                                    }} 
+                                  />
                                 </div>
                               ))}
                             </div>
