@@ -400,9 +400,47 @@ Apply this theme using Tailwind CSS classes or CSS variables. Maintain all exist
                 </div>
               </section>
 
-              {/* Editable Prompt & Export */}
+              {/* Right Sidebar: Key Colors, Additional Options, Custom Prompt */}
               <section className="flex-[0.8] flex flex-col gap-4">
-                {/* Editable Prompt */}
+                {/* Color tokens - FIRST */}
+                <div className="rounded-3xl border-2 border-border/50 bg-card/80 backdrop-blur-sm p-5 shadow-lg">
+                  <div className="flex items-center justify-between mb-4">
+                    <span className="text-xs uppercase tracking-wider text-muted-foreground font-bold">Key Colors</span>
+                    <span className="text-xs text-muted-foreground font-medium">{selectedVibe}</span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-3">
+                    {Object.entries(vibeDetails[selectedVibe as keyof typeof vibeDetails].colors).map(([label, color]) => (
+                      <div key={label} className="rounded-2xl border border-border bg-muted/50 p-3 space-y-2">
+                        <div className="flex items-center gap-2">
+                          <span 
+                            className="h-6 w-6 rounded-full shadow-md border-2 border-background"
+                            style={{ background: color }}
+                          />
+                          <span className="text-xs text-muted-foreground font-medium capitalize">{label}</span>
+                        </div>
+                        <span className="text-xs text-foreground font-mono font-semibold">{color}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Export options - SECOND */}
+                <div className="rounded-3xl border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-secondary/5 p-5 shadow-lg">
+                  <div className="mb-4">
+                    <div className="text-xs uppercase tracking-wider text-primary font-bold mb-1">Additional Options</div>
+                    <div className="text-sm font-bold text-foreground">Download or integrate</div>
+                  </div>
+                  <div className="space-y-3">
+                    <Button variant="outline" className="w-full justify-start border-2 hover:bg-secondary/10 hover:border-secondary font-semibold py-6 rounded-2xl">
+                      <span className="mr-2">⬇️</span> Download theme files (Tailwind, CSS, JSON)
+                    </Button>
+                    <Button variant="outline" className="w-full justify-start border-2 hover:bg-foreground/5 font-semibold py-6 rounded-2xl">
+                      <span className="mr-2">🔗</span> Connect GitHub (Pro)
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Editable Prompt - THIRD (LAST) */}
                 <div className="rounded-3xl border-2 border-border/50 bg-card/80 backdrop-blur-sm shadow-lg flex flex-col overflow-hidden">
                   <div className="px-5 py-4 border-b border-border/30 bg-muted/30 flex items-start justify-between gap-3">
                     <div className="flex-1">
@@ -427,44 +465,6 @@ Apply this theme using Tailwind CSS classes or CSS variables. Maintain all exist
                     <p className="mt-3 text-xs text-muted-foreground leading-relaxed">
                       This prompt is fully editable. Customize it to match your specific needs, then copy and paste into your coding assistant or share with your developer.
                     </p>
-                  </div>
-                </div>
-
-                {/* Color tokens */}
-                <div className="rounded-3xl border-2 border-border/50 bg-card/80 backdrop-blur-sm p-5 shadow-lg">
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs uppercase tracking-wider text-muted-foreground font-bold">Key Colors</span>
-                    <span className="text-xs text-muted-foreground font-medium">{selectedVibe}</span>
-                  </div>
-                  <div className="grid grid-cols-3 gap-3">
-                    {Object.entries(vibeDetails[selectedVibe as keyof typeof vibeDetails].colors).map(([label, color]) => (
-                      <div key={label} className="rounded-2xl border border-border bg-muted/50 p-3 space-y-2">
-                        <div className="flex items-center gap-2">
-                          <span 
-                            className="h-6 w-6 rounded-full shadow-md border-2 border-background"
-                            style={{ background: color }}
-                          />
-                          <span className="text-xs text-muted-foreground font-medium capitalize">{label}</span>
-                        </div>
-                        <span className="text-xs text-foreground font-mono font-semibold">{color}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Export options */}
-                <div className="rounded-3xl border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-secondary/5 p-5 shadow-lg">
-                  <div className="mb-4">
-                    <div className="text-xs uppercase tracking-wider text-primary font-bold mb-1">Additional Options</div>
-                    <div className="text-sm font-bold text-foreground">Download or integrate</div>
-                  </div>
-                  <div className="space-y-3">
-                    <Button variant="outline" className="w-full justify-start border-2 hover:bg-secondary/10 hover:border-secondary font-semibold py-6 rounded-2xl">
-                      <span className="mr-2">⬇️</span> Download theme files (Tailwind, CSS, JSON)
-                    </Button>
-                    <Button variant="outline" className="w-full justify-start border-2 hover:bg-foreground/5 font-semibold py-6 rounded-2xl">
-                      <span className="mr-2">🔗</span> Connect GitHub (Pro)
-                    </Button>
                   </div>
                 </div>
               </section>

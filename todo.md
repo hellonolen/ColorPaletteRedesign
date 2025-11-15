@@ -32,3 +32,9 @@
 - [x] Add copy-to-clipboard functionality with button
 - [x] Show success toast notification when copied
 - [x] Include all theme details (colors, spacing, typography) in prompt
+
+## Section Reordering
+
+- [x] Move Key Colors to top of right sidebar
+- [x] Move Additional Options to middle
+- [x] Move Custom Prompt (editable textarea) to bottom
