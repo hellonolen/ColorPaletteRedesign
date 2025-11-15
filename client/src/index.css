@@ -43,21 +43,21 @@
 }
 
 :root {
-  /* Professional Tech Palette - Linear-inspired */
-  /* Monochromatic blue + neutrals (proper color harmony) */
-  /* Primary: Desaturated Blue #5B6FD8 */
-  --primary: oklch(0.60 0.15 265);
+  /* Premium Vibrant Palette - High energy, modern */
+  /* Complementary indigo/electric pink for visual impact */
+  /* Primary: Vibrant Indigo #6366F1 */
+  --primary: oklch(0.60 0.22 275);
   --primary-foreground: oklch(0.99 0 0);
   
-  /* Neutrals: Off-white + Charcoal */
-  --background: oklch(0.98 0.002 240); /* #F8F9FA */
-  --foreground: oklch(0.25 0.01 240); /* #1F2937 */
+  /* Neutrals: Crisp white + Deep charcoal */
+  --background: oklch(0.99 0.001 240); /* #FAFAFA */
+  --foreground: oklch(0.20 0.01 240); /* #0F172A */
   --card: oklch(1 0 0); /* Pure white */
   --card-foreground: oklch(0.25 0.01 240);
   --muted: oklch(0.96 0.003 240); /* Slightly darker than bg */
   --muted-foreground: oklch(0.50 0.01 240); /* Mid-gray */
-  --accent: oklch(0.95 0.02 265); /* Very light blue */
-  --accent-foreground: oklch(0.40 0.12 265); /* Darker blue */
+  --accent: oklch(0.65 0.25 330); /* Electric pink #EC4899 */
+  --accent-foreground: oklch(0.99 0 0);
   --border: oklch(0.91 0.005 240); /* Subtle gray-blue */
   --input: oklch(0.91 0.005 240);
   --ring: oklch(0.60 0.15 265);
@@ -195,7 +195,7 @@
   }
 }
 
-/* Subtle gradient background - restrained per design principles */
+/* Premium gradient mesh background - dramatic, energetic */
 .gradient-mesh {
   position: fixed;
   top: 0;
@@ -203,10 +203,94 @@
   width: 100%;
   height: 100%;
   z-index: -1;
-  opacity: 0.4;
-  background: radial-gradient(circle at 20% 30%, oklch(0.95 0.02 265) 0%, transparent 50%),
-              radial-gradient(circle at 80% 70%, oklch(0.96 0.015 265) 0%, transparent 50%);
-  filter: blur(100px);
+  opacity: 0.5;
+  background: 
+    radial-gradient(circle at 15% 20%, oklch(0.75 0.22 275 / 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, oklch(0.70 0.25 330 / 0.12) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, oklch(0.80 0.15 250 / 0.08) 0%, transparent 50%);
+  filter: blur(80px);
+  animation: mesh-shift 20s ease-in-out infinite;
+}
+
+@keyframes mesh-shift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(20px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 20px) scale(0.95); }
+}
+
+/* Premium glow effects */
+.glow-primary {
+  box-shadow: 0 0 30px oklch(0.60 0.22 275 / 0.4), 0 0 60px oklch(0.60 0.22 275 / 0.2);
+}
+
+.glow-accent {
+  box-shadow: 0 0 30px oklch(0.65 0.25 330 / 0.4), 0 0 60px oklch(0.65 0.25 330 / 0.2);
+}
+
+/* Glassmorphism */
+.glass {
+  background: oklch(1 0 0 / 0.6);
+  backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid oklch(1 0 0 / 0.2);
+}
+
+/* Premium shadows with depth */
+.shadow-premium {
+  box-shadow: 
+    0 2px 4px oklch(0.2 0 0 / 0.04),
+    0 8px 16px oklch(0.2 0 0 / 0.06),
+    0 16px 32px oklch(0.2 0 0 / 0.08);
+}
+
+.shadow-premium-lg {
+  box-shadow: 
+    0 4px 8px oklch(0.2 0 0 / 0.05),
+    0 12px 24px oklch(0.2 0 0 / 0.08),
+    0 24px 48px oklch(0.2 0 0 / 0.12);
+}
+
+/* Animated gradient text */
+.gradient-text {
+  background: linear-gradient(
+    90deg,
+    oklch(0.60 0.22 275),
+    oklch(0.65 0.25 330),
+    oklch(0.60 0.22 275)
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-flow 3s linear infinite;
+}
+
+@keyframes gradient-flow {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Pulse glow animation */
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px oklch(0.60 0.22 275 / 0.4), 0 0 40px oklch(0.60 0.22 275 / 0.2);
+  }
+  50% {
+    box-shadow: 0 0 40px oklch(0.60 0.22 275 / 0.6), 0 0 80px oklch(0.60 0.22 275 / 0.3);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Float animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
 }
 
 /* Smooth transitions */

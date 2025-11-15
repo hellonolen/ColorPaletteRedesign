@@ -19,6 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Sparkles, Download, Copy, Save, Upload, Zap } from "lucide-react";
 
 const Home: React.FC = () => {
   const [sliderPosition, setSliderPosition] = useState(50);
@@ -44,74 +45,86 @@ const Home: React.FC = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const activities = [
-    "Sarah transformed her SaaS dashboard 2 minutes ago",
-    "Mike generated a Clean Finance theme just now",
-    "Alex applied a Modern SaaS look 5 minutes ago",
-    "Jordan created a Creator Studio theme 3 minutes ago",
-    "Taylor refreshed their app's design 1 minute ago",
-    "Casey downloaded theme files 4 minutes ago",
+    "Sarah transformed her SaaS dashboard",
+    "Mike generated a Clean Finance theme",
+    "Alex applied a Modern SaaS look",
+    "Jordan created a Creator Studio theme",
+    "Taylor refreshed their app's design",
+    "Casey downloaded theme files",
   ];
 
   const vibeDetails = {
     "Modern SaaS": {
-      colors: { primary: "#5B6FD8", accent: "#F8F9FA", text: "#1F2937" },
-      formula: "Monochromatic blue + neutrals",
-      description: "Clean, professional, tech-forward with desaturated blue and generous white space"
+      colors: { primary: "#6366F1", accent: "#F8F9FA", text: "#0F172A" },
+      gradient: "from-indigo-500 to-indigo-600",
+      formula: "Monochromatic indigo + neutrals",
+      description: "Clean, professional, tech-forward"
     },
     "Luxury Wellness": {
       colors: { primary: "#7C3AED", accent: "#EC4899", text: "#1F2937" },
-      formula: "Analogous purple/pink + neutral",
-      description: "Sophisticated, premium, creative with purple tones and refined spacing"
+      gradient: "from-purple-500 to-pink-500",
+      formula: "Analogous purple/pink",
+      description: "Sophisticated, premium, creative"
     },
     "Clean Finance": {
       colors: { primary: "#1E40AF", accent: "#F8FAFC", text: "#111827" },
+      gradient: "from-blue-800 to-blue-900",
       formula: "Monochromatic navy + neutrals",
-      description: "Trustworthy, stable, data-focused with deep blues and structured layouts"
+      description: "Trustworthy, stable, data-focused"
     },
     "Creator Studio": {
       colors: { primary: "#8B5CF6", accent: "#EC4899", text: "#1F2937" },
+      gradient: "from-violet-500 to-fuchsia-500",
       formula: "Analogous purple/pink",
-      description: "Bold, creative, expressive with vibrant purple tones"
+      description: "Bold, creative, expressive"
     },
     "Calm Dashboard": {
       colors: { primary: "#0EA5E9", accent: "#F1F5F9", text: "#0F172A" },
+      gradient: "from-cyan-500 to-sky-500",
       formula: "Monochromatic cyan + neutrals",
-      description: "Serene, organized, clarity-focused with soft blues and minimal visual noise"
+      description: "Serene, organized, clarity-focused"
     },
     "Minimal Black": {
       colors: { primary: "#2D3748", accent: "#E2E8F0", text: "#1A202C" },
+      gradient: "from-gray-700 to-gray-800",
       formula: "Achromatic + single accent",
-      description: "Ultra-clean, modern, timeless with maximum contrast"
+      description: "Ultra-clean, modern, timeless"
     },
     "Bold Tech": {
       colors: { primary: "#0066FF", accent: "#FF6B35", text: "#1A1A1A" },
+      gradient: "from-blue-600 to-orange-500",
       formula: "Complementary blue/orange",
-      description: "High-energy, modern, attention-grabbing with bold complementary contrast"
+      description: "High-energy, modern, attention-grabbing"
     },
     "Elegant Minimal": {
       colors: { primary: "#2D3748", accent: "#E2E8F0", text: "#1A202C" },
+      gradient: "from-slate-700 to-slate-600",
       formula: "Monochromatic gray + accent",
-      description: "Sophisticated, understated, timeless with refined neutral palette"
+      description: "Sophisticated, understated, timeless"
     },
     "Nature Organic": {
       colors: { primary: "#2F855A", accent: "#68D391", text: "#1C4532" },
+      gradient: "from-green-700 to-green-500",
       formula: "Analogous greens",
-      description: "Fresh, natural, calming with harmonious green tones"
+      description: "Fresh, natural, calming"
     },
     "Vibrant Creative": {
       colors: { primary: "#6366F1", accent: "#10B981", text: "#1F2937" },
+      gradient: "from-indigo-500 to-emerald-500",
       formula: "Complementary indigo/emerald",
-      description: "Energetic, playful, dynamic with balanced complementary harmony"
+      description: "Energetic, playful, dynamic"
     },
     "Corporate Trust": {
       colors: { primary: "#1E3A8A", accent: "#DBEAFE", text: "#0F172A" },
+      gradient: "from-blue-900 to-blue-700",
       formula: "Monochromatic blue + cool neutrals",
-      description: "Authoritative, reliable, professional with traditional corporate blues"
+      description: "Authoritative, reliable, professional"
     },
     "Soft Pastel": {
       colors: { primary: "#A78BFA", accent: "#C4B5FD", text: "#4C1D95" },
+      gradient: "from-purple-400 to-purple-300",
       formula: "Analogous pastels",
-      description: "Gentle, approachable, friendly with soft harmonious pastels"
+      description: "Gentle, approachable, friendly"
     }
   };
 
@@ -282,73 +295,84 @@ Apply these principles consistently across all components.`;
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-gradient-to-br from-[#F8F9FA] via-[#F0F2F5] to-[#E8EBF0]">
-      {/* Header */}
-      <header className="border-b border-border bg-card/50 backdrop-blur-sm px-5 py-3 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white font-bold">T</div>
-          <div>
-            <h1 className="text-base font-bold text-foreground">Theme Refactor Studio</h1>
-            <p className="text-xs text-muted-foreground">Transform your app's design without touching code</p>
+    <div className="min-h-screen flex flex-col relative overflow-hidden">
+      {/* Animated gradient mesh background */}
+      <div className="gradient-mesh" />
+
+      {/* Hero Header */}
+      <header className="relative z-10 glass border-b border-white/20 px-6 py-4">
+        <div className="max-w-[1800px] mx-auto flex items-center justify-between">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary to-accent flex items-center justify-center text-white font-black text-xl shadow-premium glow-primary">
+              T
+            </div>
+            <div>
+              <h1 className="text-2xl font-black tracking-tight gradient-text">
+                Theme Refactor Studio
+              </h1>
+              <p className="text-sm text-muted-foreground font-medium">Transform your app's design without touching code</p>
+            </div>
           </div>
-        </div>
-        <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" onClick={() => setShowApiKeyModal(true)}>
-            API Keys
-          </Button>
-          <Button variant="outline" size="sm" onClick={() => setShowSavedThemesModal(true)}>
-            Saved Themes
-          </Button>
+          <div className="flex items-center gap-3">
+            <Button variant="outline" size="sm" onClick={() => setShowApiKeyModal(true)} className="glass border-white/30">
+              <Zap className="w-4 h-4 mr-2" />
+              API Keys
+            </Button>
+            <Button variant="outline" size="sm" onClick={() => setShowSavedThemesModal(true)} className="glass border-white/30">
+              <Save className="w-4 h-4 mr-2" />
+              Saved Themes
+            </Button>
+          </div>
         </div>
       </header>
 
       {/* Social Proof Ticker */}
-      <div className="border-b border-border bg-card/30 px-5 py-2">
-        <div className="flex items-center gap-3 text-sm">
-          <span className="flex items-center gap-1.5 text-emerald-600">
-            <span className="relative flex h-2 w-2">
+      <div className="relative z-10 glass border-b border-white/20 px-6 py-3">
+        <div className="max-w-[1800px] mx-auto flex items-center gap-4">
+          <div className="flex items-center gap-2">
+            <span className="relative flex h-3 w-3">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500 glow-accent"></span>
             </span>
-            <span className="font-medium">Live:</span>
-          </span>
+            <span className="text-sm font-bold text-emerald-600">Live</span>
+          </div>
           <span 
             key={currentActivityIndex}
-            className="text-foreground font-medium animate-in fade-in slide-in-from-bottom-2 duration-500"
+            className="text-sm font-semibold text-foreground animate-in fade-in slide-in-from-bottom-2 duration-500"
           >
             {activities[currentActivityIndex]}
           </span>
         </div>
       </div>
 
-      {/* Main Layout */}
-      <div className="flex-1 flex flex-col lg:flex-row overflow-hidden">
-        {/* Left Sidebar */}
-        <aside className="w-full lg:max-w-md border-b lg:border-b-0 lg:border-r border-border bg-card/30 flex flex-col">
-          <div className="px-5 py-4 border-b border-border">
-            <h2 className="text-base font-bold text-foreground mb-1">Create a new theme</h2>
-            <p className="text-sm text-muted-foreground">Built for non-designers. Three quick steps.</p>
+      {/* Main Content - Full Width Hero Comparison */}
+      <div className="flex-1 flex flex-col lg:flex-row relative z-10">
+        {/* Left Sidebar - Compact */}
+        <aside className="w-full lg:w-80 xl:w-96 glass border-r border-white/20 flex flex-col">
+          <div className="px-6 py-5 border-b border-white/20">
+            <div className="flex items-center gap-2 mb-2">
+              <Sparkles className="w-5 h-5 text-primary" />
+              <h2 className="text-lg font-black text-foreground">Create Theme</h2>
+            </div>
+            <p className="text-sm text-muted-foreground">Three quick steps. Built for non-designers.</p>
           </div>
 
-          <div className="flex-1 overflow-y-auto px-5 py-4 space-y-6">
-            {/* Step 1 - URL or Screenshot */}
-            <div className="space-y-2">
+          <div className="flex-1 overflow-y-auto px-6 py-6 space-y-8">
+            {/* Step 1 */}
+            <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <label className="text-sm font-semibold text-foreground">1. Paste URL or Upload Screenshot</label>
-                <span className="text-xs text-primary font-bold uppercase tracking-wide">Optional</span>
+                <label className="text-sm font-bold text-foreground">1. Upload Screenshot</label>
+                <span className="text-xs text-primary font-bold uppercase tracking-wider">Optional</span>
               </div>
-              <input
-                className="w-full text-sm rounded-lg border border-border bg-background px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all"
-                placeholder="https://your-app.com"
-              />
               <div className="flex gap-2">
                 <Button 
                   variant="outline" 
                   size="sm" 
-                  className="flex-1"
+                  className="flex-1 glass border-white/30"
                   onClick={() => fileInputRef.current?.click()}
                 >
-                  Upload Screenshot
+                  <Upload className="w-4 h-4 mr-2" />
+                  Upload
                 </Button>
                 <input
                   ref={fileInputRef}
@@ -363,431 +387,409 @@ Apply these principles consistently across all components.`;
                     size="sm"
                     onClick={handleAnalyzeScreenshot}
                     disabled={analyzeScreenshotMutation.isPending}
+                    className="glow-primary"
                   >
+                    <Sparkles className="w-4 h-4 mr-2" />
                     Analyze
                   </Button>
                 )}
               </div>
-              <p className="text-xs text-muted-foreground">We analyze design only—your data stays private.</p>
             </div>
 
-            {/* Step 2 - Choose Vibe */}
-            <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <label className="text-sm font-semibold text-foreground">2. Choose the vibe</label>
-                <Button 
-                  variant="link" 
-                  size="sm" 
-                  className="h-auto p-0 text-xs"
-                  onClick={() => setShowTemplatesModal(true)}
-                >
-                  Browse templates
-                </Button>
-              </div>
-              <div className="grid grid-cols-3 gap-2">
-                {Object.keys(vibeDetails).map((vibe) => (
+            {/* Step 2 - Vibe Selection with Visual Preview */}
+            <div className="space-y-3">
+              <label className="text-sm font-bold text-foreground">2. Choose Your Vibe</label>
+              <div className="grid grid-cols-2 gap-3">
+                {Object.entries(vibeDetails).map(([vibe, details]) => (
                   <button
                     key={vibe}
                     onClick={() => setSelectedVibe(vibe)}
-                    className={`rounded-lg border px-2 py-2 text-left transition-all hover:scale-[1.01] ${
+                    className={`group relative rounded-xl overflow-hidden transition-all duration-300 ${
                       selectedVibe === vibe
-                        ? "border-primary bg-primary/5 shadow-sm"
-                        : "border-border bg-background hover:border-primary/50"
+                        ? "ring-2 ring-primary shadow-premium-lg scale-[1.02] glow-primary"
+                        : "hover:scale-[1.01] shadow-premium hover:shadow-premium-lg"
                     }`}
                   >
-                    <div className="font-semibold text-foreground text-xs mb-0.5 leading-tight">{vibe}</div>
-                    <div className="text-[10px] text-muted-foreground leading-tight">Design system</div>
+                    <div className={`absolute inset-0 bg-gradient-to-br ${details.gradient} opacity-90`} />
+                    <div className="relative p-4 text-left">
+                      <div className="font-bold text-white text-sm mb-1 drop-shadow-lg">{vibe}</div>
+                      <div className="text-xs text-white/90 font-medium drop-shadow">{details.description}</div>
+                    </div>
+                    {selectedVibe === vibe && (
+                      <div className="absolute top-2 right-2">
+                        <Sparkles className="w-5 h-5 text-white drop-shadow-lg animate-pulse-glow" />
+                      </div>
+                    )}
                   </button>
                 ))}
               </div>
             </div>
 
-            {/* Step 3 - Focus Areas */}
-            <div className="space-y-2">
-              <label className="text-sm font-semibold text-foreground">3. Focus areas</label>
-              <div className="space-y-2">
-                <label className="flex items-center gap-2 text-sm text-foreground cursor-pointer">
-                  <input type="checkbox" className="rounded" defaultChecked />
-                  Keep layout, refresh visuals only
+            {/* Step 3 */}
+            <div className="space-y-3">
+              <label className="text-sm font-bold text-foreground">3. Focus Areas</label>
+              <div className="space-y-2.5">
+                <label className="flex items-center gap-3 text-sm font-medium text-foreground cursor-pointer group">
+                  <input type="checkbox" className="rounded w-4 h-4 border-2" defaultChecked />
+                  <span className="group-hover:text-primary transition-colors">Keep layout, refresh visuals only</span>
                 </label>
-                <label className="flex items-center gap-2 text-sm text-foreground cursor-pointer">
-                  <input type="checkbox" className="rounded" defaultChecked />
-                  Make cleaner and easier to read
+                <label className="flex items-center gap-3 text-sm font-medium text-foreground cursor-pointer group">
+                  <input type="checkbox" className="rounded w-4 h-4 border-2" defaultChecked />
+                  <span className="group-hover:text-primary transition-colors">Make cleaner and easier to read</span>
                 </label>
-                <label className="flex items-center gap-2 text-sm text-foreground cursor-pointer">
-                  <input type="checkbox" className="rounded" />
-                  Add premium feel
+                <label className="flex items-center gap-3 text-sm font-medium text-foreground cursor-pointer group">
+                  <input type="checkbox" className="rounded w-4 h-4 border-2" />
+                  <span className="group-hover:text-primary transition-colors">Add premium feel</span>
                 </label>
               </div>
             </div>
 
-            {/* Action Buttons */}
-            <div className="space-y-2 pt-4 border-t border-border">
-              <Button className="w-full" size="lg">
-                Generate my new design
+            {/* CTA */}
+            <div className="pt-4 border-t border-white/20">
+              <Button className="w-full h-12 text-base font-bold shadow-premium-lg glow-primary hover:scale-[1.02] transition-all">
+                <Sparkles className="w-5 h-5 mr-2" />
+                Generate Theme
               </Button>
-              <p className="text-xs text-center text-muted-foreground">Get a visual preview plus an editable prompt.</p>
             </div>
           </div>
         </aside>
 
-        {/* Center - Preview */}
-        <main className="flex-1 flex flex-col overflow-hidden">
-          <div className="flex-1 flex flex-col lg:flex-row gap-3 p-3 overflow-auto">
-            {/* Comparison Slider */}
-            <section className="flex-1 flex flex-col min-h-[500px]">
-              <div className="flex-1 rounded-xl border border-border bg-card shadow-sm overflow-hidden flex flex-col">
-                <div className="px-4 py-3 border-b border-border bg-muted/10 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm font-semibold text-foreground">Interactive comparison</span>
-                    <span className="text-xs text-muted-foreground">Drag slider to compare</span>
-                  </div>
-                  <div className="flex gap-2">
-                    <Button variant="outline" size="sm">Before</Button>
-                    <Button variant="default" size="sm">After</Button>
-                  </div>
-                </div>
-
-                <div 
-                  className="flex-1 relative overflow-hidden"
-                  onMouseDown={handleMouseDown}
-                  onMouseUp={handleMouseUp}
-                  onMouseMove={handleMouseMove}
-                  onMouseLeave={handleMouseUp}
-                >
-                  {/* Before - Generic Corporate */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-gray-50 to-gray-100">
-                    <div className="flex h-full">
-                      <div className="w-48 border-r border-gray-300 bg-gray-200 p-4 flex flex-col">
-                        <div className="mb-5">
-                          <div className="w-8 h-8 rounded bg-gray-400 mb-4" />
-                          <div className="text-[10px] uppercase text-gray-600 font-semibold mb-3">Menu</div>
+        {/* Center - Dramatic Hero Comparison Slider */}
+        <main className="flex-1 flex flex-col p-6 gap-6">
+          {/* Hero Comparison */}
+          <section className="flex-1 min-h-[600px] rounded-3xl overflow-hidden shadow-premium-lg relative group">
+            <div 
+              className="h-full relative cursor-ew-resize"
+              onMouseDown={handleMouseDown}
+              onMouseUp={handleMouseUp}
+              onMouseMove={handleMouseMove}
+              onMouseLeave={handleMouseUp}
+            >
+              {/* Before */}
+              <div className="absolute inset-0 bg-gradient-to-br from-gray-50 to-gray-100">
+                <div className="flex h-full">
+                  <div className="w-56 border-r border-gray-300 bg-gray-200 p-5 flex flex-col">
+                    <div className="mb-6">
+                      <div className="w-10 h-10 rounded-lg bg-gray-400 mb-5" />
+                      <div className="text-xs uppercase text-gray-600 font-bold mb-4">Navigation</div>
+                    </div>
+                    <div className="space-y-2">
+                      {["Dashboard", "Analytics", "Reports", "Settings"].map((item, i) => (
+                        <div
+                          key={item}
+                          className={`px-4 py-2.5 text-sm rounded ${
+                            i === 0 ? "bg-gray-400 text-white font-semibold" : "text-gray-700"
+                          }`}
+                        >
+                          {item}
                         </div>
-                        <div className="space-y-2">
-                          {["Dashboard", "Analytics", "Reports", "Settings"].map((item, i) => (
-                            <div
-                              key={item}
-                              className={`px-3 py-2 text-sm ${
-                                i === 0 ? "bg-gray-400 text-white" : "text-gray-700"
-                              }`}
-                            >
-                              {item}
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="flex-1 p-6 space-y-4 overflow-auto">
-                        <div className="flex items-center justify-between">
-                          <div>
-                            <div className="text-lg font-semibold text-gray-900">Dashboard Overview</div>
-                            <div className="text-sm text-gray-500 mt-0.5">Last updated 2 hours ago</div>
-                          </div>
-                          <button className="px-3 py-1.5 bg-blue-600 text-white text-sm font-medium rounded">Export</button>
-                        </div>
-
-                        <div className="grid grid-cols-3 gap-3">
-                          {[
-                            { label: 'Total Users', value: '12,543', change: '+12%' },
-                            { label: 'Revenue', value: '$45,231', change: '+8%' },
-                            { label: 'Conversion', value: '3.24%', change: '-2%' }
-                          ].map((stat, i) => (
-                            <div key={i} className="bg-white border border-gray-200 rounded-lg p-3">
-                              <div className="text-xs text-gray-500 mb-1">{stat.label}</div>
-                              <div className="text-xl font-semibold text-gray-900 mb-0.5">{stat.value}</div>
-                              <div className="text-xs text-gray-600">{stat.change}</div>
-                            </div>
-                          ))}
-                        </div>
-
-                        <div className="bg-white border border-gray-200 rounded-lg p-4">
-                          <div className="text-sm font-medium text-gray-900 mb-3">Activity Chart</div>
-                          <div className="h-24 bg-gray-100 rounded flex items-end justify-around p-3 gap-1.5">
-                            {[40, 65, 45, 80, 55, 70, 60].map((height, i) => (
-                              <div key={i} className="flex-1 bg-blue-400 rounded-t" style={{ height: `${height}%` }} />
-                            ))}
-                          </div>
-                        </div>
-                      </div>
+                      ))}
                     </div>
                   </div>
 
-                  {/* After - Dynamic Theme Preview */}
-                  <div 
-                    className="absolute inset-0 transition-all duration-300"
-                    style={{ 
-                      clipPath: `inset(0 ${100 - sliderPosition}% 0 0)`,
-                      background: `linear-gradient(135deg, ${vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.accent} 0%, ${vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.accent}dd 100%)`
-                    }}
-                  >
-                    <div className="flex h-full">
-                      <div className="w-48 border-r border-gray-200 bg-white/80 backdrop-blur-sm p-4 flex flex-col shadow-sm">
-                        <div className="mb-5">
-                          <div 
-                            className="w-8 h-8 rounded-lg shadow-sm mb-4 transition-colors duration-300" 
-                            style={{ backgroundColor: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.primary }}
-                          />
-                          <div className="text-[10px] uppercase tracking-[0.12em] text-gray-500 font-semibold mb-3">Navigation</div>
-                        </div>
-                        <div className="space-y-1.5">
-                          {[
-                            { name: "Dashboard", icon: "◆" },
-                            { name: "Analytics", icon: "◇" },
-                            { name: "Reports", icon: "○" },
-                            { name: "Settings", icon: "△" }
-                          ].map((item, i) => (
-                            <div
-                              key={item.name}
-                              className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-all duration-300"
-                              style={i === 0 ? {
-                                backgroundColor: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.primary,
-                                color: 'white'
-                              } : {
-                                color: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.text + '99'
-                              }}
-                            >
-                              <span className="text-sm">{item.icon}</span>
-                              <span className="font-medium">{item.name}</span>
-                            </div>
-                          ))}
-                        </div>
+                  <div className="flex-1 p-8 space-y-6 overflow-auto">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <div className="text-2xl font-bold text-gray-900">Dashboard Overview</div>
+                        <div className="text-sm text-gray-500 mt-1">Last updated 2 hours ago</div>
                       </div>
+                      <button className="px-4 py-2 bg-blue-600 text-white text-sm font-semibold rounded-lg">Export</button>
+                    </div>
 
-                      <div className="flex-1 p-6 space-y-5 overflow-auto">
-                        <div className="flex items-center justify-between">
-                          <div>
-                            <div className="text-xs font-bold text-gray-500 uppercase tracking-[0.12em] mb-1">Analytics Dashboard</div>
-                            <div 
-                              className="text-2xl font-bold tracking-tight transition-colors duration-300"
-                              style={{ color: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.text }}
-                            >
-                              Performance Overview
-                            </div>
-                            <div className="text-sm text-gray-500 mt-1">Updated moments ago</div>
-                          </div>
-                          <button 
-                            className="px-4 py-2 text-white text-sm font-semibold rounded-lg shadow-sm hover:shadow-md transition-all duration-300"
-                            style={{ backgroundColor: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.primary }}
-                          >
-                            Export Data
-                          </button>
+                    <div className="grid grid-cols-3 gap-5">
+                      {[
+                        { label: 'Total Users', value: '12,543', change: '+12%' },
+                        { label: 'Revenue', value: '$45,231', change: '+8%' },
+                        { label: 'Conversion', value: '3.24%', change: '-2%' }
+                      ].map((stat, i) => (
+                        <div key={i} className="bg-white border border-gray-200 rounded-xl p-5">
+                          <div className="text-xs text-gray-500 font-medium mb-2">{stat.label}</div>
+                          <div className="text-3xl font-bold text-gray-900 mb-1">{stat.value}</div>
+                          <div className="text-sm text-gray-600">{stat.change}</div>
                         </div>
+                      ))}
+                    </div>
 
-                        <div className="grid grid-cols-3 gap-4">
-                          {[
-                            { label: 'Total Users', value: '12,543', subtitle: '+12% vs last month', icon: '◆' },
-                            { label: 'Revenue', value: '$45,231', subtitle: '+8% growth', icon: '◇' },
-                            { label: 'Conversion', value: '3.24%', subtitle: 'Above target', icon: '○' }
-                          ].map((stat, i) => (
-                            <div key={i} className="bg-white/80 backdrop-blur-sm border border-gray-200 rounded-xl p-4 shadow-sm hover:shadow-md transition-all">
-                              <div className="flex items-start justify-between mb-3">
-                                <div className="text-xs uppercase tracking-[0.1em] text-gray-500 font-semibold">{stat.label}</div>
-                                <span 
-                                  className="text-lg transition-colors duration-300" 
-                                  style={{ color: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.primary }}
-                                >
-                                  {stat.icon}
-                                </span>
-                              </div>
-                              <div 
-                                className="text-3xl font-bold mb-1 transition-colors duration-300"
-                                style={{ color: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.text }}
-                              >
-                                {stat.value}
-                              </div>
-                              <div className="text-xs text-gray-500 font-medium">{stat.subtitle}</div>
-                            </div>
-                          ))}
-                        </div>
-
-                        <div className="bg-white/80 backdrop-blur-sm border border-gray-200 rounded-xl p-5 shadow-sm">
-                          <div className="flex items-center justify-between mb-4">
-                            <div>
-                              <div 
-                                className="text-sm font-bold transition-colors duration-300"
-                                style={{ color: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.text }}
-                              >
-                                Weekly Activity
-                              </div>
-                              <div className="text-xs text-gray-500">Last 7 days performance</div>
-                            </div>
-                            <div className="flex gap-3 text-xs">
-                              <div className="flex items-center gap-1.5">
-                                <div 
-                                  className="w-2.5 h-2.5 rounded-full transition-colors duration-300" 
-                                  style={{ backgroundColor: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.primary }}
-                                />
-                                <span className="text-gray-500">Revenue</span>
-                              </div>
-                              <div className="flex items-center gap-1.5">
-                                <div 
-                                  className="w-2.5 h-2.5 rounded-full transition-colors duration-300" 
-                                  style={{ backgroundColor: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.accent }}
-                                />
-                                <span className="text-gray-500">Users</span>
-                              </div>
-                            </div>
-                          </div>
-                          <div className="h-28 flex items-end justify-around gap-2">
-                            {[
-                              { h1: 45, h2: 30 },
-                              { h1: 70, h2: 45 },
-                              { h1: 55, h2: 60 },
-                              { h1: 85, h2: 40 },
-                              { h1: 65, h2: 55 },
-                              { h1: 80, h2: 50 },
-                              { h1: 75, h2: 65 }
-                            ].map((bar, i) => (
-                              <div key={i} className="flex-1 flex flex-col gap-1 items-center">
-                                <div 
-                                  className="w-full rounded-t-lg shadow-sm transition-colors duration-300" 
-                                  style={{ 
-                                    height: `${bar.h1}%`,
-                                    backgroundColor: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.primary
-                                  }} 
-                                />
-                                <div 
-                                  className="w-full rounded-t-lg shadow-sm transition-colors duration-300" 
-                                  style={{ 
-                                    height: `${bar.h2}%`,
-                                    backgroundColor: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.accent
-                                  }} 
-                                />
-                              </div>
-                            ))}
-                          </div>
-                        </div>
+                    <div className="bg-white border border-gray-200 rounded-xl p-6">
+                      <div className="text-base font-semibold text-gray-900 mb-4">Activity Chart</div>
+                      <div className="h-32 bg-gray-100 rounded-lg flex items-end justify-around p-4 gap-2">
+                        {[40, 65, 45, 80, 55, 70, 60].map((height, i) => (
+                          <div key={i} className="flex-1 bg-blue-400 rounded-t-lg" style={{ height: `${height}%` }} />
+                        ))}
                       </div>
                     </div>
                   </div>
-
-                  {/* Slider Handle */}
-                  <div 
-                    className="absolute top-0 bottom-0 w-1 bg-primary shadow-lg"
-                    style={{ left: `${sliderPosition}%` }}
-                  >
-                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-10 h-10 bg-primary rounded-full shadow-lg flex items-center justify-center text-white font-bold border-2 border-background">
-                      ⟷
-                    </div>
-                  </div>
-                </div>
-
-                <div className="px-4 py-2 bg-muted/10 border-t border-border text-center">
-                  <p className="text-sm text-muted-foreground">← Drag to compare → <span className="ml-2 text-foreground font-medium">Same features. Different impression.</span></p>
                 </div>
               </div>
-            </section>
 
-            {/* Right Sidebar */}
-            <section className="flex-[0.8] flex flex-col gap-3">
-              {/* Key Colors */}
-              <div className="rounded-xl border border-border bg-card p-4 shadow-sm">
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs uppercase tracking-wide text-muted-foreground font-bold">Key Colors</span>
-                  <span className="text-xs text-muted-foreground font-medium">{selectedVibe}</span>
-                </div>
-                <div className="grid grid-cols-3 gap-2">
-                  {Object.entries(vibeDetails[selectedVibe as keyof typeof vibeDetails].colors).map(([label, color]) => (
-                    <div key={label} className="rounded-lg border border-border bg-muted/30 p-2 space-y-1.5">
-                      <div className="flex items-center gap-1.5">
+              {/* After - Dynamic */}
+              <div 
+                className="absolute inset-0 transition-all duration-300"
+                style={{ 
+                  clipPath: `inset(0 ${100 - sliderPosition}% 0 0)`,
+                  background: `linear-gradient(135deg, ${vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.accent} 0%, ${vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.accent}dd 100%)`
+                }}
+              >
+                <div className="flex h-full">
+                  <div className="w-56 border-r border-white/20 glass p-5 flex flex-col shadow-premium">
+                    <div className="mb-6">
+                      <div 
+                        className="w-10 h-10 rounded-2xl shadow-premium mb-5 glow-primary transition-colors duration-300" 
+                        style={{ backgroundColor: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.primary }}
+                      />
+                      <div className="text-xs uppercase tracking-wider text-gray-500 font-bold mb-4">Navigation</div>
+                    </div>
+                    <div className="space-y-2">
+                      {[
+                        { name: "Dashboard", icon: "◆" },
+                        { name: "Analytics", icon: "◇" },
+                        { name: "Reports", icon: "○" },
+                        { name: "Settings", icon: "△" }
+                      ].map((item, i) => (
+                        <div
+                          key={item.name}
+                          className="flex items-center gap-3 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-300"
+                          style={i === 0 ? {
+                            backgroundColor: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.primary,
+                            color: 'white',
+                            boxShadow: `0 0 20px ${vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.primary}40`
+                          } : {
+                            color: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.text + '99'
+                          }}
+                        >
+                          <span>{item.icon}</span>
+                          <span>{item.name}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex-1 p-8 space-y-6 overflow-auto">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <div className="text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Analytics Dashboard</div>
                         <div 
-                          className="w-6 h-6 rounded border border-border shadow-sm" 
-                          style={{ backgroundColor: color }}
-                        />
-                        <span className="text-xs font-medium text-foreground capitalize">{label}</span>
+                          className="text-4xl font-black tracking-tight transition-colors duration-300"
+                          style={{ color: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.text }}
+                        >
+                          Performance Overview
+                        </div>
+                        <div className="text-sm text-gray-500 font-medium mt-2">Updated moments ago</div>
                       </div>
-                      <div className="text-[10px] font-mono text-muted-foreground">{color}</div>
+                      <button 
+                        className="px-6 py-3 text-white text-sm font-bold rounded-xl shadow-premium-lg hover:scale-105 transition-all duration-300"
+                        style={{ 
+                          backgroundColor: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.primary,
+                          boxShadow: `0 0 30px ${vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.primary}40`
+                        }}
+                      >
+                        Export Data
+                      </button>
                     </div>
-                  ))}
+
+                    <div className="grid grid-cols-3 gap-5">
+                      {[
+                        { label: 'Total Users', value: '12,543', subtitle: '+12% vs last month', icon: '◆' },
+                        { label: 'Revenue', value: '$45,231', subtitle: '+8% growth', icon: '◇' },
+                        { label: 'Conversion', value: '3.24%', subtitle: 'Above target', icon: '○' }
+                      ].map((stat, i) => (
+                        <div key={i} className="glass border-white/30 rounded-2xl p-6 shadow-premium hover:shadow-premium-lg hover:scale-[1.02] transition-all">
+                          <div className="flex items-start justify-between mb-4">
+                            <div className="text-xs uppercase tracking-wider text-gray-500 font-bold">{stat.label}</div>
+                            <span 
+                              className="text-2xl transition-colors duration-300" 
+                              style={{ color: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.primary }}
+                            >
+                              {stat.icon}
+                            </span>
+                          </div>
+                          <div 
+                            className="text-4xl font-black mb-2 transition-colors duration-300"
+                            style={{ color: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.text }}
+                          >
+                            {stat.value}
+                          </div>
+                          <div className="text-sm text-gray-500 font-semibold">{stat.subtitle}</div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="glass border-white/30 rounded-2xl p-6 shadow-premium">
+                      <div className="flex items-center justify-between mb-5">
+                        <div>
+                          <div 
+                            className="text-lg font-black transition-colors duration-300"
+                            style={{ color: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.text }}
+                          >
+                            Weekly Activity
+                          </div>
+                          <div className="text-sm text-gray-500 font-medium">Last 7 days performance</div>
+                        </div>
+                      </div>
+                      <div className="h-36 flex items-end justify-around gap-3">
+                        {[
+                          { h1: 45, h2: 30 },
+                          { h1: 70, h2: 45 },
+                          { h1: 55, h2: 60 },
+                          { h1: 85, h2: 40 },
+                          { h1: 65, h2: 55 },
+                          { h1: 80, h2: 50 },
+                          { h1: 75, h2: 65 }
+                        ].map((bar, i) => (
+                          <div key={i} className="flex-1 flex flex-col gap-2 items-center">
+                            <div 
+                              className="w-full rounded-t-xl shadow-premium transition-all duration-300 hover:scale-105" 
+                              style={{ 
+                                height: `${bar.h1}%`,
+                                backgroundColor: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.primary,
+                                boxShadow: `0 0 20px ${vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.primary}40`
+                              }} 
+                            />
+                            <div 
+                              className="w-full rounded-t-xl shadow-premium transition-all duration-300 hover:scale-105" 
+                              style={{ 
+                                height: `${bar.h2}%`,
+                                backgroundColor: vibeDetails[selectedVibe as keyof typeof vibeDetails].colors.accent
+                              }} 
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              {/* Additional Options */}
-              <div className="rounded-xl border border-border bg-card p-4 shadow-sm space-y-3">
-                <div className="text-xs uppercase tracking-wide text-muted-foreground font-bold">Additional Options</div>
-                
-                <div className="space-y-2">
-                  <Label className="text-sm">Code Format</Label>
-                  <Select value={codeFormat} onValueChange={(v: any) => setCodeFormat(v)}>
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="tailwind">Tailwind CSS</SelectItem>
-                      <SelectItem value="css">Vanilla CSS</SelectItem>
-                      <SelectItem value="css-in-js">CSS-in-JS</SelectItem>
-                      <SelectItem value="styled-components">Styled Components</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                <Button 
-                  variant="outline" 
-                  className="w-full" 
-                  size="sm"
-                  onClick={handleGenerateCode}
-                  disabled={generateCodeMutation.isPending}
-                >
-                  Generate & Copy Code
-                </Button>
-
-                <Button 
-                  variant="default" 
-                  className="w-full" 
-                  size="sm"
-                  onClick={handleDownloadPackage}
-                  disabled={generateDownloadMutation.isPending}
-                >
-                  Download Theme Package
-                </Button>
-
-                <div className="pt-2 border-t border-border space-y-2">
-                  <Input 
-                    placeholder="Theme name (e.g., My SaaS Theme)"
-                    value={themeName}
-                    onChange={(e) => setThemeName(e.target.value)}
-                  />
-                  <Button 
-                    variant="outline" 
-                    className="w-full" 
-                    size="sm"
-                    onClick={handleSaveTheme}
-                    disabled={saveThemeMutation.isPending}
-                  >
-                    Save Theme
-                  </Button>
+              {/* Slider Handle - Dramatic */}
+              <div 
+                className="absolute top-0 bottom-0 w-1 bg-gradient-to-b from-primary to-accent shadow-premium-lg animate-pulse-glow"
+                style={{ left: `${sliderPosition}%` }}
+              >
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 bg-gradient-to-br from-primary to-accent rounded-full shadow-premium-lg flex items-center justify-center text-white font-black text-xl border-4 border-white glow-primary animate-float">
+                  ⟷
                 </div>
               </div>
+            </div>
 
-              {/* Custom Prompt */}
-              <div className="rounded-xl border border-border bg-card p-4 shadow-sm space-y-2 flex-1 flex flex-col">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs uppercase tracking-wide text-muted-foreground font-bold">Custom Prompt</span>
-                  <Button variant="ghost" size="sm" onClick={handleCopyPrompt}>
-                    Copy
-                  </Button>
-                </div>
-                <textarea
-                  className="flex-1 w-full text-xs font-mono rounded-lg border border-border bg-background px-3 py-2 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all resize-none"
-                  value={prompt}
-                  onChange={(e) => setPrompt(e.target.value)}
-                />
-                <div className="text-[10px] text-muted-foreground">
-                  {prompt.length} characters • ~{Math.ceil(prompt.length / 4)} tokens
-                </div>
+            {/* Comparison Labels */}
+            <div className="absolute bottom-6 left-0 right-0 flex justify-between px-8 pointer-events-none">
+              <div className="glass border-white/30 px-6 py-3 rounded-full shadow-premium">
+                <span className="text-sm font-bold text-gray-600">Before</span>
               </div>
-            </section>
+              <div className="glass border-white/30 px-6 py-3 rounded-full shadow-premium glow-primary">
+                <span className="text-sm font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">After</span>
+              </div>
+            </div>
+          </section>
+
+          {/* Bottom Controls Row */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            {/* Key Colors */}
+            <div className="glass border-white/30 rounded-2xl p-5 shadow-premium">
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-xs uppercase tracking-wider text-muted-foreground font-bold">Key Colors</span>
+                <span className="text-xs text-primary font-bold">{selectedVibe}</span>
+              </div>
+              <div className="grid grid-cols-3 gap-3">
+                {Object.entries(vibeDetails[selectedVibe as keyof typeof vibeDetails].colors).map(([label, color]) => (
+                  <div key={label} className="glass border-white/30 rounded-xl p-3 space-y-2 hover:scale-105 transition-all">
+                    <div 
+                      className="w-full h-12 rounded-lg border-2 border-white shadow-premium" 
+                      style={{ backgroundColor: color }}
+                    />
+                    <div className="text-xs font-bold text-foreground capitalize">{label}</div>
+                    <div className="text-[10px] font-mono text-muted-foreground">{color}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Actions */}
+            <div className="glass border-white/30 rounded-2xl p-5 shadow-premium space-y-3">
+              <div className="text-xs uppercase tracking-wider text-muted-foreground font-bold mb-3">Export Options</div>
+              <Select value={codeFormat} onValueChange={(v: any) => setCodeFormat(v)}>
+                <SelectTrigger className="glass border-white/30">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="tailwind">Tailwind CSS</SelectItem>
+                  <SelectItem value="css">Vanilla CSS</SelectItem>
+                  <SelectItem value="css-in-js">CSS-in-JS</SelectItem>
+                  <SelectItem value="styled-components">Styled Components</SelectItem>
+                </SelectContent>
+              </Select>
+              <Button 
+                variant="outline" 
+                className="w-full glass border-white/30" 
+                size="sm"
+                onClick={handleGenerateCode}
+                disabled={generateCodeMutation.isPending}
+              >
+                <Copy className="w-4 h-4 mr-2" />
+                Generate & Copy Code
+              </Button>
+              <Button 
+                variant="default" 
+                className="w-full shadow-premium glow-primary" 
+                size="sm"
+                onClick={handleDownloadPackage}
+                disabled={generateDownloadMutation.isPending}
+              >
+                <Download className="w-4 h-4 mr-2" />
+                Download Package
+              </Button>
+            </div>
+
+            {/* Save Theme */}
+            <div className="glass border-white/30 rounded-2xl p-5 shadow-premium space-y-3">
+              <div className="text-xs uppercase tracking-wider text-muted-foreground font-bold mb-3">Save Theme</div>
+              <Input 
+                placeholder="Theme name (e.g., My SaaS Theme)"
+                value={themeName}
+                onChange={(e) => setThemeName(e.target.value)}
+                className="glass border-white/30"
+              />
+              <Button 
+                variant="default" 
+                className="w-full shadow-premium glow-primary" 
+                size="sm"
+                onClick={handleSaveTheme}
+                disabled={saveThemeMutation.isPending}
+              >
+                <Save className="w-4 h-4 mr-2" />
+                Save Theme
+              </Button>
+              <div className="text-xs text-muted-foreground text-center">
+                {prompt.length} characters • ~{Math.ceil(prompt.length / 4)} tokens
+              </div>
+            </div>
+          </div>
+
+          {/* Prompt Section */}
+          <div className="glass border-white/30 rounded-2xl p-5 shadow-premium">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-xs uppercase tracking-wider text-muted-foreground font-bold">Custom Prompt</span>
+              <Button variant="ghost" size="sm" onClick={handleCopyPrompt} className="hover:bg-white/50">
+                <Copy className="w-4 h-4 mr-2" />
+                Copy
+              </Button>
+            </div>
+            <textarea
+              className="w-full h-48 text-xs font-mono rounded-xl glass border-white/30 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all resize-none"
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
+            />
           </div>
         </main>
       </div>
 
-      {/* API Key Modal */}
+      {/* Modals */}
       <Dialog open={showApiKeyModal} onOpenChange={setShowApiKeyModal}>
-        <DialogContent>
+        <DialogContent className="glass border-white/30">
           <DialogHeader>
             <DialogTitle>Configure API Keys</DialogTitle>
             <DialogDescription>
-              Add your AI provider API keys to enable analysis features. Your keys are stored securely and never shared.
+              Add your AI provider API keys to enable analysis features.
             </DialogDescription>
           </DialogHeader>
           <Tabs defaultValue="anthropic">
@@ -804,9 +806,10 @@ Apply these principles consistently across all components.`;
                   placeholder="sk-ant-..."
                   value={apiKeys.anthropic}
                   onChange={(e) => setApiKeys({...apiKeys, anthropic: e.target.value})}
+                  className="glass border-white/30"
                 />
               </div>
-              <Button onClick={() => handleSaveApiKey("anthropic")}>Save Key</Button>
+              <Button onClick={() => handleSaveApiKey("anthropic")} className="glow-primary">Save Key</Button>
             </TabsContent>
             <TabsContent value="openai" className="space-y-3">
               <div>
@@ -816,9 +819,10 @@ Apply these principles consistently across all components.`;
                   placeholder="sk-..."
                   value={apiKeys.openai}
                   onChange={(e) => setApiKeys({...apiKeys, openai: e.target.value})}
+                  className="glass border-white/30"
                 />
               </div>
-              <Button onClick={() => handleSaveApiKey("openai")}>Save Key</Button>
+              <Button onClick={() => handleSaveApiKey("openai")} className="glow-primary">Save Key</Button>
             </TabsContent>
             <TabsContent value="google" className="space-y-3">
               <div>
@@ -828,17 +832,17 @@ Apply these principles consistently across all components.`;
                   placeholder="AIza..."
                   value={apiKeys.google}
                   onChange={(e) => setApiKeys({...apiKeys, google: e.target.value})}
+                  className="glass border-white/30"
                 />
               </div>
-              <Button onClick={() => handleSaveApiKey("google")}>Save Key</Button>
+              <Button onClick={() => handleSaveApiKey("google")} className="glow-primary">Save Key</Button>
             </TabsContent>
           </Tabs>
         </DialogContent>
       </Dialog>
 
-      {/* Analysis Modal */}
       <Dialog open={showAnalysisModal} onOpenChange={setShowAnalysisModal}>
-        <DialogContent>
+        <DialogContent className="glass border-white/30">
           <DialogHeader>
             <DialogTitle>Screenshot Analysis</DialogTitle>
           </DialogHeader>
@@ -848,23 +852,22 @@ Apply these principles consistently across all components.`;
         </DialogContent>
       </Dialog>
 
-      {/* Saved Themes Modal */}
       <Dialog open={showSavedThemesModal} onOpenChange={setShowSavedThemesModal}>
-        <DialogContent>
+        <DialogContent className="glass border-white/30">
           <DialogHeader>
             <DialogTitle>Your Saved Themes</DialogTitle>
           </DialogHeader>
-          <div className="space-y-2 max-h-96 overflow-y-auto">
+          <div className="space-y-3 max-h-96 overflow-y-auto">
             {savedThemes && savedThemes.length > 0 ? (
               savedThemes.map((theme) => (
-                <div key={theme.id} className="border rounded-lg p-3">
-                  <div className="font-semibold">{theme.name}</div>
-                  <div className="text-sm text-muted-foreground">{theme.vibe}</div>
-                  <div className="flex gap-2 mt-2">
+                <div key={theme.id} className="glass border-white/30 rounded-xl p-4 shadow-premium">
+                  <div className="font-bold text-lg">{theme.name}</div>
+                  <div className="text-sm text-muted-foreground mb-3">{theme.vibe}</div>
+                  <div className="flex gap-2">
                     {Object.entries(JSON.parse(theme.colors)).map(([key, color]) => (
                       <div 
                         key={key}
-                        className="w-6 h-6 rounded border" 
+                        className="w-8 h-8 rounded-lg border-2 border-white shadow-premium" 
                         style={{ backgroundColor: color as string }}
                       />
                     ))}
@@ -872,7 +875,7 @@ Apply these principles consistently across all components.`;
                 </div>
               ))
             ) : (
-              <p className="text-sm text-muted-foreground text-center py-8">No saved themes yet</p>
+              <p className="text-sm text-muted-foreground text-center py-12">No saved themes yet</p>
             )}
           </div>
         </DialogContent>
