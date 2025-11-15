@@ -1,10 +1,13 @@
 import React, { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
 
 const Home: React.FC = () => {
   const [sliderPosition, setSliderPosition] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
   const [currentActivityIndex, setCurrentActivityIndex] = useState(0);
+  const [selectedVibe, setSelectedVibe] = useState("Luxury Wellness");
+  const [prompt, setPrompt] = useState("");
 
   const activities = [
     "Sarah transformed her SaaS dashboard 2 minutes ago",
@@ -15,12 +18,89 @@ const Home: React.FC = () => {
     "Casey downloaded theme files 4 minutes ago",
   ];
 
+  const vibeDetails = {
+    "Modern SaaS": {
+      colors: { primary: "#0066FF", accent: "#10B981", background: "#F8FAFC" },
+      description: "Clean, professional, tech-forward with bright accents and generous white space"
+    },
+    "Luxury Wellness": {
+      colors: { primary: "#E07A5F", accent: "#81B29A", background: "#FAF7F2" },
+      description: "Warm, calming, premium with soft terracotta tones and natural spacing"
+    },
+    "Clean Finance": {
+      colors: { primary: "#1E40AF", accent: "#059669", background: "#F9FAFB" },
+      description: "Trustworthy, stable, data-focused with deep blues and structured layouts"
+    },
+    "Creator Studio": {
+      colors: { primary: "#8B5CF6", accent: "#F59E0B", background: "#FEFCE8" },
+      description: "Bold, creative, expressive with vibrant purples and energetic accents"
+    },
+    "Calm Dashboard": {
+      colors: { primary: "#0EA5E9", accent: "#6366F1", background: "#F1F5F9" },
+      description: "Serene, organized, clarity-focused with soft blues and minimal visual noise"
+    },
+    "Bold Launch": {
+      colors: { primary: "#DC2626", accent: "#EA580C", background: "#FFF7ED" },
+      description: "Energetic, attention-grabbing, conversion-focused with strong reds and urgency"
+    }
+  };
+
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentActivityIndex((prev) => (prev + 1) % activities.length);
     }, 3000);
     return () => clearInterval(interval);
   }, []);
+
+  useEffect(() => {
+    const details = vibeDetails[selectedVibe as keyof typeof vibeDetails];
+    const generatedPrompt = `You are a front-end design expert. Transform my existing web application to use the "${selectedVibe}" visual theme.
+
+**Theme Overview:**
+${details.description}
+
+**Color Palette:**
+- Primary: ${details.colors.primary}
+- Accent: ${details.colors.accent}
+- Background: ${details.colors.background}
+
+**Design Requirements:**
+
+1. **Colors & Visual Style:**
+   - Apply the color palette consistently across all UI elements
+   - Use the primary color for main actions, navigation highlights, and key interactive elements
+   - Use the accent color for secondary actions, success states, and visual emphasis
+   - Ensure sufficient contrast for accessibility (WCAG AA minimum)
+
+2. **Typography:**
+   - Establish clear hierarchy with heading sizes: H1 (2.5rem), H2 (2rem), H3 (1.5rem)
+   - Use consistent font weights: headings (600-700), body (400), labels (500)
+   - Set comfortable line-height: headings (1.2), body text (1.6)
+   - Add subtle letter-spacing for headings (-0.02em) and labels (0.01em)
+
+3. **Spacing & Layout:**
+   - Use consistent spacing scale: 4px, 8px, 12px, 16px, 24px, 32px, 48px, 64px
+   - Add generous padding to cards and containers (24px minimum)
+   - Maintain consistent gaps between sections (48px desktop, 32px mobile)
+   - Keep layout structure intact—only refresh visual styling
+
+4. **Components:**
+   - Buttons: rounded corners (12px), clear hover states, shadow on primary actions
+   - Cards: subtle borders or shadows, consistent border-radius (16px)
+   - Inputs: clear focus states with ring effect, comfortable padding (12px vertical)
+   - Navigation: highlight active states, smooth transitions
+
+5. **Important Constraints:**
+   - DO NOT change routes, API calls, or backend logic
+   - DO NOT modify data structures or state management
+   - DO NOT alter functionality or user flows
+   - ONLY update visual styling: colors, spacing, typography, borders, shadows, and component appearance
+
+**Output:**
+Apply this theme using Tailwind CSS classes or CSS variables. Maintain all existing features and functionality while completely refreshing the visual presentation.`;
+
+    setPrompt(generatedPrompt);
+  }, [selectedVibe]);
 
   const handleMouseDown = () => setIsDragging(true);
   const handleMouseUp = () => setIsDragging(false);
@@ -31,6 +111,19 @@ const Home: React.FC = () => {
     const x = Math.max(0, Math.min(e.clientX - rect.left, rect.width));
     const percentage = (x / rect.width) * 100;
     setSliderPosition(percentage);
+  };
+
+  const copyPromptToClipboard = async () => {
+    try {
+      await navigator.clipboard.writeText(prompt);
+      toast.success("Prompt copied to clipboard!", {
+        description: "Paste this into your coding assistant or share with your developer.",
+      });
+    } catch (err) {
+      toast.error("Failed to copy", {
+        description: "Please try selecting and copying the text manually.",
+      });
+    }
   };
 
   return (
@@ -103,23 +196,17 @@ const Home: React.FC = () => {
                   <span className="text-xs text-muted-foreground uppercase tracking-wider">Pick one</span>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
-                  {[
-                    "Modern SaaS",
-                    "Luxury Wellness",
-                    "Clean Finance",
-                    "Creator Studio",
-                    "Calm Dashboard",
-                    "Bold Launch",
-                  ].map((label, i) => (
+                  {Object.keys(vibeDetails).map((vibe) => (
                     <button
-                      key={label}
+                      key={vibe}
+                      onClick={() => setSelectedVibe(vibe)}
                       className={`group rounded-2xl border-2 px-4 py-3.5 text-left transition-all hover:scale-[1.02] hover:shadow-lg ${
-                        i === 1
+                        selectedVibe === vibe
                           ? "border-primary bg-primary/10 shadow-md shadow-primary/10"
                           : "border-border bg-background/50 hover:border-primary/50 hover:bg-primary/5"
                       }`}
                     >
-                      <div className="font-semibold text-foreground text-sm mb-1">{label}</div>
+                      <div className="font-semibold text-foreground text-sm mb-1">{vibe}</div>
                       <div className="text-xs text-muted-foreground leading-snug">
                         Colors, spacing, fonts adapt.
                       </div>
@@ -162,11 +249,18 @@ const Home: React.FC = () => {
 
               {/* Generate Button */}
               <div className="pt-2">
-                <Button className="w-full bg-gradient-to-r from-primary to-secondary hover:shadow-xl hover:shadow-primary/20 text-white text-sm font-bold py-6 rounded-2xl transition-all hover:scale-[1.02]">
+                <Button 
+                  onClick={() => {
+                    toast.success("Theme generated!", {
+                      description: "Scroll down to see your custom prompt and preview.",
+                    });
+                  }}
+                  className="w-full bg-gradient-to-r from-primary to-secondary hover:shadow-xl hover:shadow-primary/20 text-white text-sm font-bold py-6 rounded-2xl transition-all hover:scale-[1.02]"
+                >
                   Generate my new design
                 </Button>
                 <p className="mt-3 text-xs text-muted-foreground leading-relaxed text-center">
-                  Get a visual preview plus a one-click snippet for your developer or coding assistant.
+                  Get a visual preview plus an editable prompt you can customize and copy.
                 </p>
               </div>
             </div>
@@ -267,7 +361,7 @@ const Home: React.FC = () => {
                         </div>
                         <div className="flex-1 p-8 space-y-6">
                           <div>
-                            <div className="text-xs font-bold text-[oklch(0.6_0.12_28)] uppercase tracking-wider mb-1">Luxury Wellness</div>
+                            <div className="text-xs font-bold text-[oklch(0.6_0.12_28)] uppercase tracking-wider mb-1">{selectedVibe}</div>
                             <div className="text-lg font-bold text-[oklch(0.25_0.03_30)]">Elevated Dashboard</div>
                           </div>
                           <div className="grid grid-cols-3 gap-5">
@@ -306,48 +400,53 @@ const Home: React.FC = () => {
                 </div>
               </section>
 
-              {/* Theme Details & Export */}
+              {/* Editable Prompt & Export */}
               <section className="flex-[0.8] flex flex-col gap-4">
-                {/* Theme summary */}
-                <div className="rounded-3xl border-2 border-border/50 bg-card/80 backdrop-blur-sm p-5 shadow-lg">
-                  <div className="flex items-start justify-between gap-3 mb-4">
-                    <div>
-                      <div className="text-xs uppercase tracking-wider text-muted-foreground font-bold mb-1">Theme Summary</div>
-                      <div className="text-base font-bold text-foreground">Design system in plain language</div>
+                {/* Editable Prompt */}
+                <div className="rounded-3xl border-2 border-border/50 bg-card/80 backdrop-blur-sm shadow-lg flex flex-col overflow-hidden">
+                  <div className="px-5 py-4 border-b border-border/30 bg-muted/30 flex items-start justify-between gap-3">
+                    <div className="flex-1">
+                      <div className="text-xs uppercase tracking-wider text-muted-foreground font-bold mb-1">Your Custom Prompt</div>
+                      <div className="text-base font-bold text-foreground">Edit and copy to your developer</div>
                     </div>
-                    <span className="px-3 py-1 rounded-full bg-muted border border-border text-xs text-muted-foreground font-semibold whitespace-nowrap">
-                      Non-designer friendly
-                    </span>
+                    <Button 
+                      onClick={copyPromptToClipboard}
+                      size="sm"
+                      className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold rounded-xl shadow-md"
+                    >
+                      📋 Copy
+                    </Button>
                   </div>
-                  <ul className="space-y-2.5 text-sm text-foreground/80 leading-relaxed">
-                    <li className="flex gap-2"><span className="text-primary font-bold">•</span> Softer colors with calm backgrounds and intentional accent colors</li>
-                    <li className="flex gap-2"><span className="text-primary font-bold">•</span> Consistent spacing so every section feels aligned and professional</li>
-                    <li className="flex gap-2"><span className="text-primary font-bold">•</span> Readable typography with clear hierarchy and visual rhythm</li>
-                    <li className="flex gap-2"><span className="text-primary font-bold">•</span> Modern components with unified rounded, premium styling</li>
-                  </ul>
+                  <div className="flex-1 p-5">
+                    <textarea
+                      value={prompt}
+                      onChange={(e) => setPrompt(e.target.value)}
+                      className="w-full h-[400px] text-sm font-mono leading-relaxed bg-background/50 border-2 border-border rounded-2xl p-4 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary resize-none"
+                      placeholder="Your custom prompt will appear here..."
+                    />
+                    <p className="mt-3 text-xs text-muted-foreground leading-relaxed">
+                      This prompt is fully editable. Customize it to match your specific needs, then copy and paste into your coding assistant or share with your developer.
+                    </p>
+                  </div>
                 </div>
 
                 {/* Color tokens */}
                 <div className="rounded-3xl border-2 border-border/50 bg-card/80 backdrop-blur-sm p-5 shadow-lg">
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-xs uppercase tracking-wider text-muted-foreground font-bold">Key Colors</span>
-                    <Button variant="outline" size="sm" className="text-xs rounded-full border-2">View all tokens</Button>
+                    <span className="text-xs text-muted-foreground font-medium">{selectedVibe}</span>
                   </div>
                   <div className="grid grid-cols-3 gap-3">
-                    {[
-                      { color: 'oklch(0.6_0.2_220)', label: 'Primary', hex: '#0066FF' },
-                      { color: 'oklch(0.55_0.15_160)', label: 'Accent', hex: '#10B981' },
-                      { color: 'oklch(0.96_0.005_220)', label: 'Background', hex: '#F8FAFC' }
-                    ].map((item) => (
-                      <div key={item.label} className="rounded-2xl border border-border bg-muted/50 p-3 space-y-2">
+                    {Object.entries(vibeDetails[selectedVibe as keyof typeof vibeDetails].colors).map(([label, color]) => (
+                      <div key={label} className="rounded-2xl border border-border bg-muted/50 p-3 space-y-2">
                         <div className="flex items-center gap-2">
                           <span 
                             className="h-6 w-6 rounded-full shadow-md border-2 border-background"
-                            style={{ background: item.color }}
+                            style={{ background: color }}
                           />
-                          <span className="text-xs text-muted-foreground font-medium">{item.label}</span>
+                          <span className="text-xs text-muted-foreground font-medium capitalize">{label}</span>
                         </div>
-                        <span className="text-xs text-foreground font-mono font-semibold">{item.hex}</span>
+                        <span className="text-xs text-foreground font-mono font-semibold">{color}</span>
                       </div>
                     ))}
                   </div>
@@ -356,13 +455,10 @@ const Home: React.FC = () => {
                 {/* Export options */}
                 <div className="rounded-3xl border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-secondary/5 p-5 shadow-lg">
                   <div className="mb-4">
-                    <div className="text-xs uppercase tracking-wider text-primary font-bold mb-1">Ready to apply?</div>
-                    <div className="text-sm font-bold text-foreground">Choose your workflow</div>
+                    <div className="text-xs uppercase tracking-wider text-primary font-bold mb-1">Additional Options</div>
+                    <div className="text-sm font-bold text-foreground">Download or integrate</div>
                   </div>
                   <div className="space-y-3">
-                    <Button className="w-full justify-start bg-primary hover:bg-primary/90 text-primary-foreground font-bold py-6 rounded-2xl shadow-lg hover:shadow-xl transition-all">
-                      <span className="mr-2">📋</span> Copy snippet for your developer
-                    </Button>
                     <Button variant="outline" className="w-full justify-start border-2 hover:bg-secondary/10 hover:border-secondary font-semibold py-6 rounded-2xl">
                       <span className="mr-2">⬇️</span> Download theme files (Tailwind, CSS, JSON)
                     </Button>

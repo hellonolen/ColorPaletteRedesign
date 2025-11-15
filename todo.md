@@ -22,3 +22,13 @@
 - [x] Implement social proof ticker showing recent generations
 - [x] Improve visual impact and premium feel
 - [x] Add smooth animations and transitions
+
+## Prompt Generation Feature
+
+- [x] Replace theme summary card with full visible prompt
+- [x] Make prompt editable in textarea
+- [x] Show live preview of prompt edits
+- [x] Generate detailed prompt based on selected vibe and options
+- [x] Add copy-to-clipboard functionality with button
+- [x] Show success toast notification when copied
+- [x] Include all theme details (colors, spacing, typography) in prompt
