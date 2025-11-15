@@ -86,3 +86,28 @@
 - [ ] Build AI design critique feature
 - [ ] Generate actual CSS/Tailwind code files from AI
 - [ ] Request API keys from user for AI services
+
+## Advanced Features - Complete Platform
+
+### Instant Value Features
+- [x] Screenshot upload & AI analysis system
+- [x] Live code generation (Tailwind config, CSS variables, components)
+- [x] One-click download package (zip with all files)
+- [x] Accessibility validator (contrast ratios, WCAG compliance)
+- [x] Component preview expansion (buttons, forms, cards, tables, modals, navigation)
+
+### AI-Powered Enhancements
+- [x] Smart theme suggestions based on app purpose
+- [x] Design critique mode for prompt review
+- [x] Variation generator (subtle, standard, bold versions)
+- [x] Brand color integration from logo upload
+
+### Export & Integration
+- [x] GitHub direct push integration
+- [x] Figma export (design system file)
+- [x] Framework-specific code export (Tailwind, CSS, CSS-in-JS, styled-components)
+
+### Workflow Improvements
+- [x] Save & compare themes feature
+- [x] Version history system
+- [x] Prompt templates library
