@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Ratio Color Palettes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #fafafa;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: #0f172a;
+        }
+        
+        .subtitle {
+            font-size: 18px;
+            color: #64748b;
+            margin-bottom: 48px;
+            font-weight: 500;
+        }
+        
+        .palette-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+            margin-bottom: 48px;
+        }
+        
+        .palette-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+        
+        .palette-name {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #0f172a;
+        }
+        
+        .palette-vibe {
+            font-size: 14px;
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+        
+        .color-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .color-swatch {
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            flex-shrink: 0;
+        }
+        
+        .color-info {
+            flex: 1;
+        }
+        
+        .color-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #94a3b8;
+            margin-bottom: 4px;
+        }
+        
+        .color-hex {
+            font-size: 18px;
+            font-weight: 600;
+            font-family: 'Monaco', 'Courier New', monospace;
+            color: #1e293b;
+            margin-bottom: 2px;
+        }
+        
+        .color-hsl {
+            font-size: 13px;
+            color: #64748b;
+            font-family: 'Monaco', 'Courier New', monospace;
+        }
+        
+        .formula {
+            background: #f1f5f9;
+            border-left: 4px solid #3b82f6;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 48px;
+        }
+        
+        .formula-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-bottom: 8px;
+        }
+        
+        .formula-text {
+            font-size: 14px;
+            color: #475569;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Golden Ratio Color Palettes</h1>
+        <p class="subtitle">8 harmonious color systems using the golden angle (137.5°)</p>
+        
+        <div class="formula">
+            <div class="formula-title">The Formula</div>
+            <div class="formula-text">
+                <strong>Main Color</strong> → <strong>Accent</strong> (rotate hue by 137.5°) → <strong>Neutral</strong> (desaturate by 60%)
+            </div>
+        </div>
+        
+        <div class="palette-grid">
+            <!-- Ocean Blue -->
+            <div class="palette-card">
+                <div class="palette-name">Ocean Blue</div>
+                <div class="palette-vibe">Professional, trustworthy, tech-forward</div>
+                <div class="color-row">
+                    <div class="color-swatch" style="background-color: #366fe2;"></div>
+                    <div class="color-info">
+                        <div class="color-label">Main</div>
+                        <div class="color-hex">#366fe2</div>
+                        <div class="color-hsl">hsl(220, 75%, 55%)</div>
+                    </div>
+                </div>
+                <div class="color-row">
+                    <div class="color-swatch" style="background-color: #e2363d;"></div>
+                    <div class="color-info">
+                        <div class="color-label">Accent</div>
+                        <div class="color-hex">#e2363d</div>
+                        <div class="color-hsl">hsl(357.5, 75%, 55%)</div>
+                    </div>
+                </div>
+                <div class="color-row">
+                    <div class="color-swatch" style="background-color: #6980ae;"></div>
+                    <div class="color-info">
+                        <div class="color-label">Neutral</div>
+                        <div class="color-hex">#6980ae</div>
+                        <div class="color-hsl">hsl(220, 30%, 55%)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Royal Purple -->
+            <div class="palette-card">
+                <div class="palette-name">Royal Purple</div>
+                <div class="palette-vibe">Creative, luxurious, sophisticated</div>
+                <div class="color-row">
+                    <div class="color-swatch" style="background-color: #9851e0;"></div>
+                    <div class="color-info">
+                        <div class="color-label">Main</div>
+                        <div class="color-hex">#9851e0</div>
+                        <div class="color-hsl">hsl(270, 70%, 60%)</div>
+                    </div>
+                </div>
+                <div class="color-row">
+                    <div class="color-swatch" style="background-color: #e0c251;"></div>
+                    <div class="color-info">
+                        <div class="color-label">Accent</div>
+                        <div class="color-hex">#e0c251</div>
+                        <div class="color-hsl">hsl(47.5, 70%, 60%)</div>
+                    </div>
+                </div>
+                <div class="color-row">
+                    <div class="color-swatch" style="background-color: #987cb5;"></div>
+                    <div class="color-info">
+                        <div class="color-label">Neutral</div>
+                        <div class="color-hex">#987cb5</div>
+                        <div class="color-hsl">hsl(270, 28%, 60%)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Deep Burgundy -->
+            <div class="palette-card">
+                <div class="palette-name">Deep Burgundy</div>
+                <div class="palette-vibe">Bold, elegant, premium</div>
+                <div class="color-row">
+                    <div class="color-swatch" style="background-color: #bd284d;"></div>
+                    <div class="color-info">
+                        <div class="color-label">Main</div>
+                        <div class="color-hex">#bd284d</div>
+                        <div class="color-hsl">hsl(345, 65%, 45%)</div>
+                    </div>
+                </div>
+                <div class="color-row">
+                    <div class="color-swatch" style="background-color: #28bd2e;"></div>
+                    <div class="color-info">
+                        <div class="color-label">Accent</div>
+                        <div class="color-hex">#28bd2e</div>
+                        <div class="color-hsl">hsl(122.5, 65%, 45%)</div>
+                    </div>
+                </div>
+                <div class="color-row">
+                    <div class="color-swatch" style="background-color: #905463;"></div>
+                    <div class="color-info">
+                        <div class="color-label">Neutral</div>
+                        <div class="color-hex">#905463</div>
+                        <div class="color-hsl">hsl(345, 26%, 45%)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Forest Green -->
+            <div class="palette-card">
+                <div class="palette-name">Forest Green</div>
+                <div class="palette-vibe">Natural, fresh, balanced</div>
+                <div class="color-row">
+                    <div class="color-swatch" style="background-color: #32cc7f;"></div>
+                    <div class="color-info">
+                        <div class="color-label">Main</div>
+                        <div class="color-hex">#32cc7f</div>
+                        <div class="color-hsl">hsl(150, 60%, 50%)</div>
+                    </div>
+                </div>
+                <div class="color-row">
+                    <div class="color-swatch" style="background-color: #ac32cc;"></div>
+                    <div class="color-info">
+                        <div class="color-label">Accent</div>
+                        <div class="color-hex">#ac32cc</div>
+                        <div class="color-hsl">hsl(287.5, 60%, 50%)</div>
+                    </div>
+                </div>
+                <div class="color-row">
+                    <div class="color-swatch" style="background-color: #609e7f;"></div>
+                    <div class="color-info">
+                        <div class="color-label">Neutral</div>
+                        <div class="color-hex">#609e7f</div>
+                        <div class="color-hsl">hsl(150, 24%, 50%)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Vibrant Orange -->
+            <div class="palette-card">
+                <div class="palette-name">Vibrant Orange</div>
+                <div class="palette-vibe">Energetic, warm, friendly</div>
+                <div class="color-row">
+                    <div class="color-swatch" style="background-color: #ef8a42;"></div>
+                    <div class="color-info">
+                        <div class="color-label">Main</div>
+                        <div class="color-hex">#ef8a42</div>
+                        <div class="color-hsl">hsl(25, 85%, 60%)</div>
+                    </div>
+                </div>
+                <div class="color-row">
+                    <div class="color-swatch" style="background-color: #42efbd;"></div>
+                    <div class="color-info">
+                        <div class="color-label">Accent</div>
+                        <div class="color-hex">#42efbd</div>
+                        <div class="color-hsl">hsl(162.5, 85%, 60%)</div>
+                    </div>
+                </div>
+                <div class="color-row">
+                    <div class="color-swatch" style="background-color: #bb9376;"></div>
+                    <div class="color-info">
+                        <div class="color-label">Neutral</div>
+                        <div class="color-hex">#bb9376</div>
+                        <div class="color-hsl">hsl(25, 34%, 60%)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sky Cyan -->
+            <div class="palette-card">
+                <div class="palette-name">Sky Cyan</div>
+                <div class="palette-vibe">Calm, modern, clean</div>
+                <div class="color-row">
+                    <div class="color-swatch" style="background-color: #3bb4dc;"></div>
+                    <div class="color-info">
+                        <div class="color-label">Main</div>
+                        <div class="color-hex">#3bb4dc</div>
+                        <div class="color-hsl">hsl(195, 70%, 55%)</div>
+                    </div>
+                </div>
+                <div class="color-row">
+                    <div class="color-swatch" style="background-color: #dc3b85;"></div>
+                    <div class="color-info">
+                        <div class="color-label">Accent</div>
+                        <div class="color-hex">#dc3b85</div>
+                        <div class="color-hsl">hsl(332.5, 70%, 55%)</div>
+                    </div>
+                </div>
+                <div class="color-row">
+                    <div class="color-swatch" style="background-color: #6c9cac;"></div>
+                    <div class="color-info">
+                        <div class="color-label">Neutral</div>
+                        <div class="color-hex">#6c9cac</div>
+                        <div class="color-hsl">hsl(195, 28%, 55%)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Rose Pink -->
+            <div class="palette-card">
+                <div class="palette-name">Rose Pink</div>
+                <div class="palette-vibe">Playful, creative, approachable</div>
+                <div class="color-row">
+                    <div class="color-swatch" style="background-color: #d147a3;"></div>
+                    <div class="color-info">
+                        <div class="color-label">Main</div>
+                        <div class="color-hex">#d147a3</div>
+                        <div class="color-hsl">hsl(320, 60%, 55%)</div>
+                    </div>
+                </div>
+                <div class="color-row">
+                    <div class="color-swatch" style="background-color: #7bd147;"></div>
+                    <div class="color-info">
+                        <div class="color-label">Accent</div>
+                        <div class="color-hex">#7bd147</div>
+                        <div class="color-hsl">hsl(97.5, 60%, 55%)</div>
+                    </div>
+                </div>
+                <div class="color-row">
+                    <div class="color-swatch" style="background-color: #a77095;"></div>
+                    <div class="color-info">
+                        <div class="color-label">Neutral</div>
+                        <div class="color-hex">#a77095</div>
+                        <div class="color-hsl">hsl(320, 24%, 55%)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Golden Lime -->
+            <div class="palette-card">
+                <div class="palette-name">Golden Lime</div>
+                <div class="palette-vibe">Bright, optimistic, energetic</div>
+                <div class="color-row">
+                    <div class="color-swatch" style="background-color: #dcc13b;"></div>
+                    <div class="color-info">
+                        <div class="color-label">Main</div>
+                        <div class="color-hex">#dcc13b</div>
+                        <div class="color-hsl">hsl(50, 70%, 55%)</div>
+                    </div>
+                </div>
+                <div class="color-row">
+                    <div class="color-swatch" style="background-color: #3bc8dc;"></div>
+                    <div class="color-info">
+                        <div class="color-label">Accent</div>
+                        <div class="color-hex">#3bc8dc</div>
+                        <div class="color-hsl">hsl(187.5, 70%, 55%)</div>
+                    </div>
+                </div>
+                <div class="color-row">
+                    <div class="color-swatch" style="background-color: #aca16c;"></div>
+                    <div class="color-info">
+                        <div class="color-label">Neutral</div>
+                        <div class="color-hex">#aca16c</div>
+                        <div class="color-hsl">hsl(50, 28%, 55%)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

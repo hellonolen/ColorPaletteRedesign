@@ -1,0 +1,122 @@
+[
+  {
+    "name": "Ocean Blue",
+    "main": {
+      "hex": "#366fe2",
+      "hsl": "hsl(220.0, 75.0%, 55.0%)"
+    },
+    "accent": {
+      "hex": "#e2363d",
+      "hsl": "hsl(357.5, 75.0%, 55.0%)"
+    },
+    "neutral": {
+      "hex": "#6980ae",
+      "hsl": "hsl(220.0, 30.0%, 55.0%)"
+    }
+  },
+  {
+    "name": "Royal Purple",
+    "main": {
+      "hex": "#9851e0",
+      "hsl": "hsl(270.0, 70.0%, 60.0%)"
+    },
+    "accent": {
+      "hex": "#e0c251",
+      "hsl": "hsl(47.5, 70.0%, 60.0%)"
+    },
+    "neutral": {
+      "hex": "#987cb5",
+      "hsl": "hsl(270.0, 28.0%, 60.0%)"
+    }
+  },
+  {
+    "name": "Deep Burgundy",
+    "main": {
+      "hex": "#bd284d",
+      "hsl": "hsl(345.0, 65.0%, 45.0%)"
+    },
+    "accent": {
+      "hex": "#28bd2e",
+      "hsl": "hsl(122.5, 65.0%, 45.0%)"
+    },
+    "neutral": {
+      "hex": "#905463",
+      "hsl": "hsl(345.0, 26.0%, 45.0%)"
+    }
+  },
+  {
+    "name": "Forest Green",
+    "main": {
+      "hex": "#32cc7f",
+      "hsl": "hsl(150.0, 60.0%, 50.0%)"
+    },
+    "accent": {
+      "hex": "#ac32cc",
+      "hsl": "hsl(287.5, 60.0%, 50.0%)"
+    },
+    "neutral": {
+      "hex": "#609e7f",
+      "hsl": "hsl(150.0, 24.0%, 50.0%)"
+    }
+  },
+  {
+    "name": "Vibrant Orange",
+    "main": {
+      "hex": "#ef8a42",
+      "hsl": "hsl(25.0, 85.0%, 60.0%)"
+    },
+    "accent": {
+      "hex": "#42efbd",
+      "hsl": "hsl(162.5, 85.0%, 60.0%)"
+    },
+    "neutral": {
+      "hex": "#bb9376",
+      "hsl": "hsl(25.0, 34.0%, 60.0%)"
+    }
+  },
+  {
+    "name": "Sky Cyan",
+    "main": {
+      "hex": "#3bb4dc",
+      "hsl": "hsl(195.0, 70.0%, 55.0%)"
+    },
+    "accent": {
+      "hex": "#dc3b85",
+      "hsl": "hsl(332.5, 70.0%, 55.0%)"
+    },
+    "neutral": {
+      "hex": "#6c9cac",
+      "hsl": "hsl(195.0, 28.0%, 55.0%)"
+    }
+  },
+  {
+    "name": "Rose Pink",
+    "main": {
+      "hex": "#d147a3",
+      "hsl": "hsl(320.0, 60.0%, 55.0%)"
+    },
+    "accent": {
+      "hex": "#7bd147",
+      "hsl": "hsl(97.5, 60.0%, 55.0%)"
+    },
+    "neutral": {
+      "hex": "#a77095",
+      "hsl": "hsl(320.0, 24.0%, 55.0%)"
+    }
+  },
+  {
+    "name": "Golden Lime",
+    "main": {
+      "hex": "#dcc13b",
+      "hsl": "hsl(50.0, 70.0%, 55.0%)"
+    },
+    "accent": {
+      "hex": "#3bc8dc",
+      "hsl": "hsl(187.5, 70.0%, 55.0%)"
+    },
+    "neutral": {
+      "hex": "#aca16c",
+      "hsl": "hsl(50.0, 28.0%, 55.0%)"
+    }
+  }
+]

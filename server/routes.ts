@@ -15,7 +15,7 @@ export const appRouter = router({
       provider: z.enum(["anthropic", "openai", "google"]),
       apiKey: z.string(),
     }))
-    .mutation(async ({ ctx, input }) => {
+    .mutation(async ({ ctx, input }: { ctx: any; input: any }) => {
       const existing = await ctx.db.query.userApiKeys.findFirst({
         where: (keys, { and, eq }) => and(
           eq(keys.userId, ctx.user.id),
@@ -39,11 +39,11 @@ export const appRouter = router({
     }),
 
   getApiKeys: protectedProcedure
-    .query(async ({ ctx }) => {
+    .query(async ({ ctx }: { ctx: any }) => {
       const keys = await ctx.db.query.userApiKeys.findMany({
         where: eq(userApiKeys.userId, ctx.user.id),
       });
-      return keys.map(k => ({ provider: k.provider, hasKey: true }));
+      return keys.map((k: any) => ({ provider: k.provider, hasKey: true }));
     }),
 
   // Screenshot Analysis
@@ -52,7 +52,7 @@ export const appRouter = router({
       imageData: z.string(), // base64
       provider: z.enum(["anthropic", "openai", "google"]),
     }))
-    .mutation(async ({ ctx, input }) => {
+    .mutation(async ({ ctx, input }: { ctx: any; input: any }) => {
       const apiKey = await ctx.db.query.userApiKeys.findFirst({
         where: (keys, { and, eq }) => and(
           eq(keys.userId, ctx.user.id),
@@ -127,7 +127,7 @@ export const appRouter = router({
       appPurpose: z.string(),
       provider: z.enum(["anthropic", "openai", "google"]),
     }))
-    .mutation(async ({ ctx, input }) => {
+    .mutation(async ({ ctx, input }: { ctx: any; input: any }) => {
       const apiKey = await ctx.db.query.userApiKeys.findFirst({
         where: (keys, { and, eq }) => and(
           eq(keys.userId, ctx.user.id),
@@ -174,7 +174,7 @@ export const appRouter = router({
       prompt: z.string(),
       provider: z.enum(["anthropic", "openai", "google"]),
     }))
-    .mutation(async ({ ctx, input }) => {
+    .mutation(async ({ ctx, input }: { ctx: any; input: any }) => {
       const apiKey = await ctx.db.query.userApiKeys.findFirst({
         where: (keys, { and, eq }) => and(
           eq(keys.userId, ctx.user.id),
@@ -225,7 +225,7 @@ export const appRouter = router({
         text: z.string(),
       }),
     }))
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input }: { input: any }) => {
       // Generate 3 variations: subtle, standard, bold
       const variations = [
         {
@@ -259,7 +259,7 @@ export const appRouter = router({
       logoData: z.string(), // base64
       provider: z.enum(["anthropic", "openai", "google"]),
     }))
-    .mutation(async ({ ctx, input }) => {
+    .mutation(async ({ ctx, input }: { ctx: any; input: any }) => {
       const apiKey = await ctx.db.query.userApiKeys.findFirst({
         where: (keys, { and, eq }) => and(
           eq(keys.userId, ctx.user.id),
@@ -341,7 +341,7 @@ export const appRouter = router({
       prompt: z.string(),
       screenshot: z.string().optional(),
     }))
-    .mutation(async ({ ctx, input }) => {
+    .mutation(async ({ ctx, input }: { ctx: any; input: any }) => {
       const [theme] = await ctx.db.insert(themes).values({
         userId: ctx.user.id,
         name: input.name,
@@ -362,12 +362,12 @@ export const appRouter = router({
     }),
 
   getThemes: protectedProcedure
-    .query(async ({ ctx }) => {
+    .query(async ({ ctx }: { ctx: any }) => {
       const userThemes = await ctx.db.query.themes.findMany({
         where: eq(themes.userId, ctx.user.id),
         orderBy: [desc(themes.createdAt)],
       });
-      return userThemes.map(t => ({
+      return userThemes.map((t: any) => ({
         ...t,
         colors: JSON.parse(t.colors),
       }));
@@ -375,12 +375,12 @@ export const appRouter = router({
 
   getThemeVersions: protectedProcedure
     .input(z.object({ themeId: z.number() }))
-    .query(async ({ ctx, input }) => {
+    .query(async ({ ctx, input }: { ctx: any; input: any }) => {
       const versions = await ctx.db.query.themeVersions.findMany({
         where: eq(themeVersions.themeId, input.themeId),
         orderBy: [desc(themeVersions.versionNumber)],
       });
-      return versions.map(v => ({
+      return versions.map((v: any) => ({
         ...v,
         colors: JSON.parse(v.colors),
         generatedCode: v.generatedCode ? JSON.parse(v.generatedCode) : null,
@@ -398,7 +398,7 @@ export const appRouter = router({
       }),
       format: z.enum(["tailwind", "css", "css-in-js", "styled-components"]),
     }))
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input }: { input: any }) => {
       const code = generateCodeForFormat(input.format, input.vibe, input.colors);
       return { code };
     }),
@@ -413,7 +413,7 @@ export const appRouter = router({
         text: z.string(),
       }),
     }))
-    .mutation(async ({ input }) => {
+    .mutation(async ({ input }: { input: any }) => {
       const zip = new JSZip();
 
       // Tailwind config
@@ -437,7 +437,7 @@ export const appRouter = router({
 
   // Prompt Templates
   getPromptTemplates: publicProcedure
-    .query(async ({ ctx }) => {
+    .query(async ({ ctx }: { ctx: any }) => {
       return await ctx.db.query.promptTemplates.findMany({
         where: eq(promptTemplates.isPublic, true),
       });

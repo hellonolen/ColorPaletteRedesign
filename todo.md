@@ -111,3 +111,16 @@
 - [x] Save & compare themes feature
 - [x] Version history system
 - [x] Prompt templates library
+
+## Golden Ratio Color Palette System
+
+- [x] Calculate 8 color palettes using golden ratio formula (137.5° hue rotation + 60% desaturation)
+- [x] Create visual reference document showing all palettes with color wheel visualization
+- [ ] Integrate palettes into Theme Refactor Studio vibe options
+- [ ] Replace existing vibes with golden ratio palettes
+
+## API Error Fixes
+
+- [x] Implement getPromptTemplates procedure in server routes
+- [x] Implement getThemes procedure in server routes
+- [x] Fix TypeScript errors in server/routes.ts
