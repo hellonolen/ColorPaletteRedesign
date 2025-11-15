@@ -43,39 +43,46 @@
 }
 
 :root {
-  --primary: oklch(0.6 0.2 220);
-  --primary-foreground: oklch(0.98 0.01 220);
-  --sidebar-primary: oklch(0.55 0.18 220);
-  --sidebar-primary-foreground: oklch(0.98 0.01 220);
-  --chart-1: oklch(0.7 0.15 220);
-  --chart-2: oklch(0.6 0.2 220);
-  --chart-3: oklch(0.5 0.22 220);
-  --chart-4: oklch(0.4 0.2 220);
-  --chart-5: oklch(0.3 0.18 220);
-  --radius: 1rem;
-  --background: oklch(0.99 0.002 220);
-  --foreground: oklch(0.15 0.02 220);
+  /* Design Principles: 1 dominant + 1 support + 2 neutrals */
+  --primary: oklch(0.5 0.18 240);
+  --primary-foreground: oklch(0.99 0.002 240);
+  --secondary: oklch(0.55 0.12 160);
+  --secondary-foreground: oklch(0.99 0.002 240);
+  
+  /* Neutrals */
+  --background: oklch(0.99 0.002 240);
+  --foreground: oklch(0.2 0.01 240);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.15 0.02 220);
+  --card-foreground: oklch(0.2 0.01 240);
+  --muted: oklch(0.97 0.003 240);
+  --muted-foreground: oklch(0.5 0.01 240);
+  --accent: oklch(0.96 0.005 240);
+  --accent-foreground: oklch(0.2 0.01 240);
+  --border: oklch(0.93 0.005 240);
+  --input: oklch(0.93 0.005 240);
+  --ring: oklch(0.5 0.18 240);
+  
+  /* Border radius system: 4/8/12/16/24 */
+  --radius: 12px;
+  
+  /* Unused in light theme */
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.15 0.02 220);
-  --secondary: oklch(0.45 0.15 220);
-  --secondary-foreground: oklch(0.98 0.01 220);
-  --muted: oklch(0.96 0.005 220);
-  --muted-foreground: oklch(0.5 0.02 220);
-  --accent: oklch(0.96 0.005 220);
-  --accent-foreground: oklch(0.15 0.02 220);
+  --popover-foreground: oklch(0.2 0.01 240);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.92 0.01 220);
-  --input: oklch(0.92 0.01 220);
-  --ring: oklch(0.6 0.2 220);
   --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.15 0.02 220);
-  --sidebar-accent: oklch(0.96 0.005 220);
-  --sidebar-accent-foreground: oklch(0.15 0.02 220);
-  --sidebar-border: oklch(0.92 0.01 220);
-  --sidebar-ring: oklch(0.6 0.2 220);
+  --sidebar-foreground: oklch(0.2 0.01 240);
+  --sidebar-primary: oklch(0.5 0.18 240);
+  --sidebar-primary-foreground: oklch(0.99 0.002 240);
+  --sidebar-accent: oklch(0.96 0.005 240);
+  --sidebar-accent-foreground: oklch(0.2 0.01 240);
+  --sidebar-border: oklch(0.93 0.005 240);
+  --sidebar-ring: oklch(0.5 0.18 240);
+  --chart-1: oklch(0.6 0.15 240);
+  --chart-2: oklch(0.5 0.18 240);
+  --chart-3: oklch(0.4 0.16 240);
+  --chart-4: oklch(0.3 0.14 240);
+  --chart-5: oklch(0.2 0.12 240);
 }
 
 .dark {
@@ -184,7 +191,7 @@
   }
 }
 
-/* Gradient mesh background */
+/* Subtle gradient background - restrained per design principles */
 .gradient-mesh {
   position: fixed;
   top: 0;
@@ -192,22 +199,10 @@
   width: 100%;
   height: 100%;
   z-index: -1;
-  opacity: 0.35;
-  background: radial-gradient(circle at 20% 20%, oklch(0.7 0.25 220) 0%, transparent 50%),
-              radial-gradient(circle at 80% 20%, oklch(0.5 0.2 230) 0%, transparent 50%),
-              radial-gradient(circle at 20% 80%, oklch(0.65 0.22 210) 0%, transparent 50%),
-              radial-gradient(circle at 80% 80%, oklch(0.25 0.1 225) 0%, transparent 50%);
-  filter: blur(100px);
-  animation: gradientRotate 60s ease-in-out infinite;
-}
-
-@keyframes gradientRotate {
-  0%, 100% {
-    transform: scale(1) rotate(0deg);
-  }
-  50% {
-    transform: scale(1.1) rotate(5deg);
-  }
+  opacity: 0.25;
+  background: radial-gradient(circle at 25% 25%, oklch(0.95 0.02 240) 0%, transparent 50%),
+              radial-gradient(circle at 75% 75%, oklch(0.95 0.015 160) 0%, transparent 50%);
+  filter: blur(80px);
 }
 
 /* Smooth transitions */

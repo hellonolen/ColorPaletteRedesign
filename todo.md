@@ -46,3 +46,14 @@
 - [x] Implement luxury wellness visual style with depth and shadows
 - [x] Improve typography and data presentation in mock dashboards
 - [x] Add visual polish and aspirational quality to the "after" view
+
+## Design System Integration
+
+- [x] Save design principles as reference file in project
+- [x] Reduce UI bulkiness by 30% following spacing scale (4/8/12/16/24/32/48/64)
+- [x] Apply proper color hierarchy (1 dominant, 1-2 support, 2 neutrals)
+- [x] Implement typography scale (12/14/16/20/24/32/48)
+- [x] Refactor all components to use consistent spacing
+- [x] Reduce visual weight (fewer gradients, restrained shadows)
+- [x] Integrate design principles into prompt generation
+- [x] Update prompt template to include spacing/color/typography rules
