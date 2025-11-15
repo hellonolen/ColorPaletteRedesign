@@ -298,86 +298,182 @@ Apply this theme using Tailwind CSS classes or CSS variables. Maintain all exist
                     </div>
                   </div>
 
-                  {/* Before/After Slider */}
+                  {/* Before/After Slider - Premium Redesign */}
                   <div 
-                    className="relative h-[500px] overflow-hidden cursor-ew-resize select-none"
+                    className="relative h-[600px] overflow-hidden cursor-ew-resize select-none"
                     onMouseDown={handleMouseDown}
                     onMouseUp={handleMouseUp}
                     onMouseMove={handleMouseMove}
                     onMouseLeave={handleMouseUp}
                   >
-                    {/* Before (full width) */}
-                    <div className="absolute inset-0 bg-slate-100">
+                    {/* Before (full width) - Generic Corporate Style */}
+                    <div className="absolute inset-0 bg-[#F5F5F7]">
                       <div className="flex h-full">
-                        <div className="w-48 border-r border-slate-200 bg-white p-4 space-y-2">
-                          <div className="text-xs uppercase tracking-wide text-slate-400 mb-3">Navigation</div>
-                          {["Overview", "Clients", "Billing", "Settings"].map((item, i) => (
-                            <div
-                              key={item}
-                              className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm ${
-                                i === 0 ? "bg-slate-200 text-slate-900 font-medium" : "text-slate-600"
-                              }`}
-                            >
-                              <span className="h-2 w-2 rounded-full bg-slate-400" />
-                              <span>{item}</span>
-                            </div>
-                          ))}
-                        </div>
-                        <div className="flex-1 p-6 space-y-4">
-                          <div className="text-sm font-semibold text-slate-900">Generic Dashboard</div>
-                          <div className="grid grid-cols-3 gap-4">
-                            {[1, 2, 3].map((i) => (
-                              <div key={i} className="rounded-lg border border-slate-200 bg-white p-4">
-                                <div className="h-8 w-8 rounded-full bg-slate-300 mb-2" />
-                                <div className="text-xs text-slate-500">Metric {i}</div>
+                        {/* Before Sidebar */}
+                        <div className="w-56 border-r border-gray-200 bg-white p-5 flex flex-col">
+                          <div className="mb-6">
+                            <div className="w-8 h-8 rounded bg-gray-300 mb-4" />
+                            <div className="text-[10px] uppercase tracking-wider text-gray-400 font-medium mb-3">Menu</div>
+                          </div>
+                          <div className="space-y-1.5">
+                            {["Dashboard", "Analytics", "Reports", "Settings"].map((item, i) => (
+                              <div
+                                key={item}
+                                className={`flex items-center gap-2.5 rounded-md px-3 py-2.5 text-sm transition-colors ${
+                                  i === 0 ? "bg-gray-100 text-gray-900 font-medium" : "text-gray-600 hover:bg-gray-50"
+                                }`}
+                              >
+                                <div className="w-4 h-4 rounded bg-gray-400" />
+                                <span>{item}</span>
                               </div>
                             ))}
+                          </div>
+                        </div>
+
+                        {/* Before Main Content */}
+                        <div className="flex-1 p-8 space-y-6 overflow-auto">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <div className="text-xl font-semibold text-gray-900">Dashboard Overview</div>
+                              <div className="text-sm text-gray-500 mt-1">Last updated 2 hours ago</div>
+                            </div>
+                            <button className="px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md">Export</button>
+                          </div>
+
+                          {/* Stats Grid */}
+                          <div className="grid grid-cols-3 gap-4">
+                            {[
+                              { label: 'Total Users', value: '12,543', change: '+12%' },
+                              { label: 'Revenue', value: '$45,231', change: '+8%' },
+                              { label: 'Conversion', value: '3.24%', change: '-2%' }
+                            ].map((stat, i) => (
+                              <div key={i} className="bg-white border border-gray-200 rounded-lg p-4">
+                                <div className="text-xs text-gray-500 mb-2">{stat.label}</div>
+                                <div className="text-2xl font-semibold text-gray-900 mb-1">{stat.value}</div>
+                                <div className="text-xs text-gray-600">{stat.change}</div>
+                              </div>
+                            ))}
+                          </div>
+
+                          {/* Chart Placeholder */}
+                          <div className="bg-white border border-gray-200 rounded-lg p-5">
+                            <div className="text-sm font-medium text-gray-900 mb-4">Activity Chart</div>
+                            <div className="h-32 bg-gray-100 rounded flex items-end justify-around p-4 gap-2">
+                              {[40, 65, 45, 80, 55, 70, 60].map((height, i) => (
+                                <div key={i} className="flex-1 bg-blue-400 rounded-t" style={{ height: `${height}%` }} />
+                              ))}
+                            </div>
                           </div>
                         </div>
                       </div>
                     </div>
 
-                    {/* After (clipped by slider) */}
+                    {/* After (clipped by slider) - Luxury Wellness Style */}
                     <div 
-                      className="absolute inset-0 bg-gradient-to-br from-[oklch(0.98_0.01_30)] to-[oklch(0.96_0.015_35)]"
-                      style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
+                      className="absolute inset-0"
+                      style={{ 
+                        clipPath: `inset(0 ${100 - sliderPosition}% 0 0)`,
+                        background: 'linear-gradient(135deg, #FAF7F2 0%, #F5EDE4 100%)'
+                      }}
                     >
                       <div className="flex h-full">
-                        <div className="w-48 border-r border-[oklch(0.9_0.02_30)] bg-[oklch(0.99_0.005_30)] p-4 space-y-2">
-                          <div className="text-xs uppercase tracking-wide text-[oklch(0.5_0.05_30)] mb-3 font-semibold">Navigation</div>
-                          {["Overview", "Clients", "Billing", "Settings"].map((item, i) => (
-                            <div
-                              key={item}
-                              className={`flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm transition-all ${
-                                i === 0
-                                  ? "bg-gradient-to-r from-[oklch(0.65_0.15_25)] to-[oklch(0.6_0.12_30)] text-white font-semibold shadow-lg"
-                                  : "text-[oklch(0.4_0.05_30)] hover:bg-[oklch(0.95_0.01_30)]"
-                              }`}
-                            >
-                              <span className={`h-2 w-2 rounded-full ${i === 0 ? 'bg-white' : 'bg-[oklch(0.65_0.12_28)]'}`} />
-                              <span>{item}</span>
-                            </div>
-                          ))}
-                        </div>
-                        <div className="flex-1 p-8 space-y-6">
-                          <div>
-                            <div className="text-xs font-bold text-[oklch(0.6_0.12_28)] uppercase tracking-wider mb-1">{selectedVibe}</div>
-                            <div className="text-lg font-bold text-[oklch(0.25_0.03_30)]">Elevated Dashboard</div>
+                        {/* After Sidebar - Luxury Wellness */}
+                        <div className="w-56 border-r border-[#E8DDD0] bg-gradient-to-b from-[#FFFBF5] to-[#FAF7F2] p-6 flex flex-col shadow-lg">
+                          <div className="mb-8">
+                            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#E07A5F] to-[#D4674F] shadow-lg mb-5" />
+                            <div className="text-[10px] uppercase tracking-[0.15em] text-[#A0826D] font-semibold mb-4">Navigation</div>
                           </div>
-                          <div className="grid grid-cols-3 gap-5">
+                          <div className="space-y-2">
                             {[
-                              { color: 'oklch(0.65_0.15_25)', label: 'Wellness' },
-                              { color: 'oklch(0.55_0.15_160)', label: 'Growth' },
-                              { color: 'oklch(0.6_0.18_220)', label: 'Balance' }
+                              { name: "Overview", icon: "◆" },
+                              { name: "Wellness", icon: "◇" },
+                              { name: "Insights", icon: "○" },
+                              { name: "Profile", icon: "△" }
                             ].map((item, i) => (
-                              <div key={i} className="rounded-2xl border border-[oklch(0.9_0.02_30)] bg-white/80 backdrop-blur-sm p-5 shadow-lg hover:shadow-xl transition-all">
-                                <div 
-                                  className="h-10 w-10 rounded-2xl mb-3 shadow-md"
-                                  style={{ background: item.color }}
-                                />
-                                <div className="text-xs text-[oklch(0.5_0.05_30)] font-medium">{item.label} Metric</div>
+                              <div
+                                key={item.name}
+                                className={`group flex items-center gap-3 rounded-2xl px-4 py-3.5 text-sm transition-all duration-300 ${
+                                  i === 0
+                                    ? "bg-gradient-to-r from-[#E07A5F] to-[#D4674F] text-white shadow-xl shadow-[#E07A5F]/30"
+                                    : "text-[#8B7355] hover:bg-white/60 hover:shadow-md"
+                                }`}
+                              >
+                                <span className={`text-base ${i === 0 ? 'text-white' : 'text-[#C9A88A]'}`}>{item.icon}</span>
+                                <span className="font-medium">{item.name}</span>
                               </div>
                             ))}
+                          </div>
+                        </div>
+
+                        {/* After Main Content - Luxury Wellness */}
+                        <div className="flex-1 p-10 space-y-8 overflow-auto">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <div className="text-xs font-bold text-[#C9A88A] uppercase tracking-[0.15em] mb-2">Wellness Dashboard</div>
+                              <div className="text-3xl font-bold text-[#3D2E24] tracking-tight">Your Journey</div>
+                              <div className="text-sm text-[#8B7355] mt-2">Mindfully updated moments ago</div>
+                            </div>
+                            <button className="px-6 py-3 bg-gradient-to-r from-[#E07A5F] to-[#D4674F] text-white text-sm font-semibold rounded-2xl shadow-xl shadow-[#E07A5F]/20 hover:shadow-2xl hover:shadow-[#E07A5F]/30 transition-all">Share Progress</button>
+                          </div>
+
+                          {/* Premium Stats Grid */}
+                          <div className="grid grid-cols-3 gap-6">
+                            {[
+                              { label: 'Mindful Minutes', value: '1,247', subtitle: 'This month', color: 'from-[#E07A5F] to-[#D4674F]', icon: '◆' },
+                              { label: 'Wellness Score', value: '94', subtitle: 'Excellent', color: 'from-[#81B29A] to-[#6B9A7E]', icon: '◇' },
+                              { label: 'Daily Streak', value: '28 days', subtitle: 'Keep going!', color: 'from-[#C9A88A] to-[#B39478]', icon: '○' }
+                            ].map((stat, i) => (
+                              <div key={i} className="relative group">
+                                <div className="absolute inset-0 bg-gradient-to-br opacity-5 rounded-3xl blur-xl" style={{ background: `linear-gradient(135deg, ${stat.color})` }} />
+                                <div className="relative bg-white/70 backdrop-blur-sm border border-[#E8DDD0] rounded-3xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300">
+                                  <div className="flex items-start justify-between mb-4">
+                                    <div className="text-xs uppercase tracking-[0.12em] text-[#A0826D] font-semibold">{stat.label}</div>
+                                    <span className={`text-2xl bg-gradient-to-br ${stat.color} bg-clip-text text-transparent`}>{stat.icon}</span>
+                                  </div>
+                                  <div className={`text-4xl font-bold mb-2 bg-gradient-to-br ${stat.color} bg-clip-text text-transparent`}>{stat.value}</div>
+                                  <div className="text-xs text-[#8B7355] font-medium">{stat.subtitle}</div>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+
+                          {/* Premium Chart */}
+                          <div className="relative group">
+                            <div className="absolute inset-0 bg-gradient-to-br from-[#E07A5F]/5 to-[#81B29A]/5 rounded-3xl blur-2xl" />
+                            <div className="relative bg-white/70 backdrop-blur-sm border border-[#E8DDD0] rounded-3xl p-7 shadow-xl">
+                              <div className="flex items-center justify-between mb-6">
+                                <div>
+                                  <div className="text-sm font-bold text-[#3D2E24] mb-1">Weekly Progress</div>
+                                  <div className="text-xs text-[#8B7355]">Your wellness journey visualization</div>
+                                </div>
+                                <div className="flex gap-4 text-xs">
+                                  <div className="flex items-center gap-2">
+                                    <div className="w-3 h-3 rounded-full bg-gradient-to-br from-[#E07A5F] to-[#D4674F]" />
+                                    <span className="text-[#8B7355]">Activity</span>
+                                  </div>
+                                  <div className="flex items-center gap-2">
+                                    <div className="w-3 h-3 rounded-full bg-gradient-to-br from-[#81B29A] to-[#6B9A7E]" />
+                                    <span className="text-[#8B7355]">Rest</span>
+                                  </div>
+                                </div>
+                              </div>
+                              <div className="h-36 flex items-end justify-around gap-3">
+                                {[
+                                  { h1: 45, h2: 30 },
+                                  { h1: 70, h2: 45 },
+                                  { h1: 55, h2: 60 },
+                                  { h1: 85, h2: 40 },
+                                  { h1: 65, h2: 55 },
+                                  { h1: 80, h2: 50 },
+                                  { h1: 75, h2: 65 }
+                                ].map((bar, i) => (
+                                  <div key={i} className="flex-1 flex flex-col gap-1.5 items-center">
+                                    <div className="w-full bg-gradient-to-t from-[#E07A5F] to-[#F4A261] rounded-t-xl shadow-lg" style={{ height: `${bar.h1}%` }} />
+                                    <div className="w-full bg-gradient-to-t from-[#81B29A] to-[#A8D5BA] rounded-t-xl shadow-lg" style={{ height: `${bar.h2}%` }} />
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
                           </div>
                         </div>
                       </div>
