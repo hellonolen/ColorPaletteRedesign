@@ -43,24 +43,28 @@
 }
 
 :root {
-  /* Design Principles: 1 dominant + 1 support + 2 neutrals */
-  --primary: oklch(0.5 0.18 240);
-  --primary-foreground: oklch(0.99 0.002 240);
-  --secondary: oklch(0.55 0.12 160);
-  --secondary-foreground: oklch(0.99 0.002 240);
+  /* Professional Tech Palette - Linear-inspired */
+  /* Monochromatic blue + neutrals (proper color harmony) */
+  /* Primary: Desaturated Blue #5B6FD8 */
+  --primary: oklch(0.60 0.15 265);
+  --primary-foreground: oklch(0.99 0 0);
   
-  /* Neutrals */
-  --background: oklch(0.99 0.002 240);
-  --foreground: oklch(0.2 0.01 240);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.01 240);
-  --muted: oklch(0.97 0.003 240);
-  --muted-foreground: oklch(0.5 0.01 240);
-  --accent: oklch(0.96 0.005 240);
-  --accent-foreground: oklch(0.2 0.01 240);
-  --border: oklch(0.93 0.005 240);
-  --input: oklch(0.93 0.005 240);
-  --ring: oklch(0.5 0.18 240);
+  /* Neutrals: Off-white + Charcoal */
+  --background: oklch(0.98 0.002 240); /* #F8F9FA */
+  --foreground: oklch(0.25 0.01 240); /* #1F2937 */
+  --card: oklch(1 0 0); /* Pure white */
+  --card-foreground: oklch(0.25 0.01 240);
+  --muted: oklch(0.96 0.003 240); /* Slightly darker than bg */
+  --muted-foreground: oklch(0.50 0.01 240); /* Mid-gray */
+  --accent: oklch(0.95 0.02 265); /* Very light blue */
+  --accent-foreground: oklch(0.40 0.12 265); /* Darker blue */
+  --border: oklch(0.91 0.005 240); /* Subtle gray-blue */
+  --input: oklch(0.91 0.005 240);
+  --ring: oklch(0.60 0.15 265);
+  
+  /* Secondary removed - using only 1 dominant color */
+  --secondary: oklch(0.96 0.003 240);
+  --secondary-foreground: oklch(0.25 0.01 240);
   
   /* Border radius system: 4/8/12/16/24 */
   --radius: 12px;
@@ -199,10 +203,10 @@
   width: 100%;
   height: 100%;
   z-index: -1;
-  opacity: 0.25;
-  background: radial-gradient(circle at 25% 25%, oklch(0.95 0.02 240) 0%, transparent 50%),
-              radial-gradient(circle at 75% 75%, oklch(0.95 0.015 160) 0%, transparent 50%);
-  filter: blur(80px);
+  opacity: 0.4;
+  background: radial-gradient(circle at 20% 30%, oklch(0.95 0.02 265) 0%, transparent 50%),
+              radial-gradient(circle at 80% 70%, oklch(0.96 0.015 265) 0%, transparent 50%);
+  filter: blur(100px);
 }
 
 /* Smooth transitions */

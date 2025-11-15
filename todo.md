@@ -57,3 +57,13 @@
 - [x] Reduce visual weight (fewer gradients, restrained shadows)
 - [x] Integrate design principles into prompt generation
 - [x] Update prompt template to include spacing/color/typography rules
+
+## Premium Design Research & Redesign
+
+- [x] Research Muzli for premium design inspiration
+- [x] Study proper color theory and color formulas
+- [x] Analyze top-tier design examples for color palettes
+- [x] Create curated design reference file with real examples
+- [x] Redesign app with cohesive, professional color palette
+- [x] Apply proper color harmony (not clashing colors)
+- [x] Ensure premium aesthetic that looks worth paying for

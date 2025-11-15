@@ -6,7 +6,7 @@ const Home: React.FC = () => {
   const [sliderPosition, setSliderPosition] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
   const [currentActivityIndex, setCurrentActivityIndex] = useState(0);
-  const [selectedVibe, setSelectedVibe] = useState("Luxury Wellness");
+  const [selectedVibe, setSelectedVibe] = useState("Modern SaaS");
   const [prompt, setPrompt] = useState("");
 
   const activities = [
@@ -20,28 +20,34 @@ const Home: React.FC = () => {
 
   const vibeDetails = {
     "Modern SaaS": {
-      colors: { primary: "#0066FF", accent: "#10B981", background: "#F8FAFC" },
-      description: "Clean, professional, tech-forward with bright accents and generous white space"
+      colors: { primary: "#5B6FD8", accent: "#F8F9FA", text: "#1F2937" },
+      formula: "Monochromatic blue + neutrals",
+      description: "Clean, professional, tech-forward with desaturated blue and generous white space"
     },
     "Luxury Wellness": {
-      colors: { primary: "#E07A5F", accent: "#81B29A", background: "#FAF7F2" },
-      description: "Warm, calming, premium with soft terracotta tones and natural spacing"
+      colors: { primary: "#7C3AED", accent: "#EC4899", text: "#1F2937" },
+      formula: "Analogous purple/pink + neutral",
+      description: "Sophisticated, premium, creative with purple tones and refined spacing"
     },
     "Clean Finance": {
-      colors: { primary: "#1E40AF", accent: "#059669", background: "#F9FAFB" },
+      colors: { primary: "#1E40AF", accent: "#F8FAFC", text: "#111827" },
+      formula: "Monochromatic navy + neutrals",
       description: "Trustworthy, stable, data-focused with deep blues and structured layouts"
     },
     "Creator Studio": {
-      colors: { primary: "#8B5CF6", accent: "#F59E0B", background: "#FEFCE8" },
-      description: "Bold, creative, expressive with vibrant purples and energetic accents"
+      colors: { primary: "#8B5CF6", accent: "#F59E0B", text: "#1F2937" },
+      formula: "Complementary purple/amber",
+      description: "Bold, creative, expressive with vibrant purple and warm amber accents"
     },
     "Calm Dashboard": {
-      colors: { primary: "#0EA5E9", accent: "#6366F1", background: "#F1F5F9" },
+      colors: { primary: "#0EA5E9", accent: "#F1F5F9", text: "#0F172A" },
+      formula: "Monochromatic cyan + neutrals",
       description: "Serene, organized, clarity-focused with soft blues and minimal visual noise"
     },
-    "Bold Launch": {
-      colors: { primary: "#DC2626", accent: "#EA580C", background: "#FFF7ED" },
-      description: "Energetic, attention-grabbing, conversion-focused with strong reds and urgency"
+    "Minimal Black": {
+      colors: { primary: "#000000", accent: "#0070F3", text: "#000000" },
+      formula: "Achromatic + single accent",
+      description: "Ultra-clean, modern, timeless with maximum contrast and single blue accent"
     }
   };
 
@@ -59,10 +65,10 @@ const Home: React.FC = () => {
 **Theme Overview:**
 ${details.description}
 
-**Color Palette (1 dominant + 1 support + 2 neutrals):**
+**Color Palette (${details.formula}):**
 - Primary: ${details.colors.primary}
 - Accent: ${details.colors.accent}
-- Background: ${details.colors.background}
+- Text: ${details.colors.text}
 
 **Design System Requirements:**
 
@@ -372,33 +378,33 @@ Apply this theme using Tailwind CSS classes or CSS variables. Follow the design 
                       </div>
                     </div>
 
-                    {/* After - Luxury Wellness */}
+                    {/* After - Modern SaaS (Professional Tech) */}
                     <div 
                       className="absolute inset-0"
                       style={{ 
                         clipPath: `inset(0 ${100 - sliderPosition}% 0 0)`,
-                        background: 'linear-gradient(135deg, #FAF7F2 0%, #F5EDE4 100%)'
+                        background: 'linear-gradient(135deg, #F8F9FA 0%, #F0F2F5 100%)'
                       }}
                     >
                       <div className="flex h-full">
-                        <div className="w-48 border-r border-[#E8DDD0] bg-white/60 backdrop-blur-sm p-4 flex flex-col shadow-sm">
+                        <div className="w-48 border-r border-[#E1E4E8] bg-white/80 backdrop-blur-sm p-4 flex flex-col shadow-sm">
                           <div className="mb-5">
-                            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#E07A5F] to-[#D4674F] shadow-sm mb-4" />
-                            <div className="text-[10px] uppercase tracking-[0.12em] text-[#A0826D] font-semibold mb-3">Navigation</div>
+                            <div className="w-8 h-8 rounded-lg bg-[#5B6FD8] shadow-sm mb-4" />
+                            <div className="text-[10px] uppercase tracking-[0.12em] text-[#6B7280] font-semibold mb-3">Navigation</div>
                           </div>
                           <div className="space-y-1.5">
                             {[
-                              { name: "Overview", icon: "◆" },
-                              { name: "Wellness", icon: "◇" },
-                              { name: "Insights", icon: "○" },
-                              { name: "Profile", icon: "△" }
+                              { name: "Dashboard", icon: "◆" },
+                              { name: "Analytics", icon: "◇" },
+                              { name: "Reports", icon: "○" },
+                              { name: "Settings", icon: "△" }
                             ].map((item, i) => (
                               <div
                                 key={item.name}
                                 className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-all ${
                                   i === 0
-                                    ? "bg-gradient-to-r from-[#E07A5F] to-[#D4674F] text-white shadow-sm"
-                                    : "text-[#8B7355] hover:bg-white/60"
+                                    ? "bg-[#5B6FD8] text-white shadow-sm"
+                                    : "text-[#6B7280] hover:bg-white/80"
                                 }`}
                               >
                                 <span className="text-sm">{item.icon}</span>
@@ -411,44 +417,44 @@ Apply this theme using Tailwind CSS classes or CSS variables. Follow the design 
                         <div className="flex-1 p-6 space-y-5 overflow-auto">
                           <div className="flex items-center justify-between">
                             <div>
-                              <div className="text-xs font-bold text-[#C9A88A] uppercase tracking-[0.12em] mb-1">Wellness Dashboard</div>
-                              <div className="text-2xl font-bold text-[#3D2E24] tracking-tight">Your Journey</div>
-                              <div className="text-sm text-[#8B7355] mt-1">Updated moments ago</div>
+                              <div className="text-xs font-bold text-[#6B7280] uppercase tracking-[0.12em] mb-1">Analytics Dashboard</div>
+                              <div className="text-2xl font-bold text-[#1F2937] tracking-tight">Performance Overview</div>
+                              <div className="text-sm text-[#6B7280] mt-1">Updated moments ago</div>
                             </div>
-                            <button className="px-4 py-2 bg-gradient-to-r from-[#E07A5F] to-[#D4674F] text-white text-sm font-semibold rounded-lg shadow-sm hover:shadow-md transition-all">Share Progress</button>
+                            <button className="px-4 py-2 bg-[#5B6FD8] text-white text-sm font-semibold rounded-lg shadow-sm hover:shadow-md transition-all">Export Data</button>
                           </div>
 
                           <div className="grid grid-cols-3 gap-4">
                             {[
-                              { label: 'Mindful Minutes', value: '1,247', subtitle: 'This month', color: 'from-[#E07A5F] to-[#D4674F]', icon: '◆' },
-                              { label: 'Wellness Score', value: '94', subtitle: 'Excellent', color: 'from-[#81B29A] to-[#6B9A7E]', icon: '◇' },
-                              { label: 'Daily Streak', value: '28 days', subtitle: 'Keep going!', color: 'from-[#C9A88A] to-[#B39478]', icon: '○' }
+                              { label: 'Total Users', value: '12,543', subtitle: '+12% vs last month', color: '#5B6FD8', icon: '◆' },
+                              { label: 'Revenue', value: '$45,231', subtitle: '+8% growth', color: '#5B6FD8', icon: '◇' },
+                              { label: 'Conversion', value: '3.24%', subtitle: 'Above target', color: '#5B6FD8', icon: '○' }
                             ].map((stat, i) => (
-                              <div key={i} className="bg-white/60 backdrop-blur-sm border border-[#E8DDD0] rounded-xl p-4 shadow-sm hover:shadow-md transition-all">
+                              <div key={i} className="bg-white/80 backdrop-blur-sm border border-[#E1E4E8] rounded-xl p-4 shadow-sm hover:shadow-md transition-all">
                                 <div className="flex items-start justify-between mb-3">
-                                  <div className="text-xs uppercase tracking-[0.1em] text-[#A0826D] font-semibold">{stat.label}</div>
-                                  <span className={`text-lg bg-gradient-to-br ${stat.color} bg-clip-text text-transparent`}>{stat.icon}</span>
+                                  <div className="text-xs uppercase tracking-[0.1em] text-[#6B7280] font-semibold">{stat.label}</div>
+                                  <span className="text-lg" style={{ color: stat.color }}>{stat.icon}</span>
                                 </div>
-                                <div className={`text-3xl font-bold mb-1 bg-gradient-to-br ${stat.color} bg-clip-text text-transparent`}>{stat.value}</div>
-                                <div className="text-xs text-[#8B7355] font-medium">{stat.subtitle}</div>
+                                <div className="text-3xl font-bold mb-1 text-[#1F2937]">{stat.value}</div>
+                                <div className="text-xs text-[#6B7280] font-medium">{stat.subtitle}</div>
                               </div>
                             ))}
                           </div>
 
-                          <div className="bg-white/60 backdrop-blur-sm border border-[#E8DDD0] rounded-xl p-5 shadow-sm">
+                          <div className="bg-white/80 backdrop-blur-sm border border-[#E1E4E8] rounded-xl p-5 shadow-sm">
                             <div className="flex items-center justify-between mb-4">
                               <div>
-                                <div className="text-sm font-bold text-[#3D2E24]">Weekly Progress</div>
-                                <div className="text-xs text-[#8B7355]">Your wellness journey</div>
+                                <div className="text-sm font-bold text-[#1F2937]">Weekly Activity</div>
+                                <div className="text-xs text-[#6B7280]">Last 7 days performance</div>
                               </div>
                               <div className="flex gap-3 text-xs">
                                 <div className="flex items-center gap-1.5">
-                                  <div className="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#E07A5F] to-[#D4674F]" />
-                                  <span className="text-[#8B7355]">Activity</span>
+                                  <div className="w-2.5 h-2.5 rounded-full bg-[#5B6FD8]" />
+                                  <span className="text-[#6B7280]">Revenue</span>
                                 </div>
                                 <div className="flex items-center gap-1.5">
-                                  <div className="w-2.5 h-2.5 rounded-full bg-gradient-to-br from-[#81B29A] to-[#6B9A7E]" />
-                                  <span className="text-[#8B7355]">Rest</span>
+                                  <div className="w-2.5 h-2.5 rounded-full bg-[#93A3E8]" />
+                                  <span className="text-[#6B7280]">Users</span>
                                 </div>
                               </div>
                             </div>
@@ -463,8 +469,8 @@ Apply this theme using Tailwind CSS classes or CSS variables. Follow the design 
                                 { h1: 75, h2: 65 }
                               ].map((bar, i) => (
                                 <div key={i} className="flex-1 flex flex-col gap-1 items-center">
-                                  <div className="w-full bg-gradient-to-t from-[#E07A5F] to-[#F4A261] rounded-t-lg shadow-sm" style={{ height: `${bar.h1}%` }} />
-                                  <div className="w-full bg-gradient-to-t from-[#81B29A] to-[#A8D5BA] rounded-t-lg shadow-sm" style={{ height: `${bar.h2}%` }} />
+                                  <div className="w-full bg-[#5B6FD8] rounded-t-lg shadow-sm" style={{ height: `${bar.h1}%` }} />
+                                  <div className="w-full bg-[#93A3E8] rounded-t-lg shadow-sm" style={{ height: `${bar.h2}%` }} />
                                 </div>
                               ))}
                             </div>
